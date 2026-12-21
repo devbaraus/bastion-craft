@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://cjljdhtklqpgx"]
+
+[ext_resource type="Texture2D" uid="uid://bjp0xf8ghfi4a" path="res://assets/sprites/pixel-plains-crops/Carrot set.png" id="1_waa25"]
+[ext_resource type="Script" uid="uid://dyxwv4tiukcwj" path="res://scripts/ItemResource.cs" id="2_oumpc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3n26"]
+atlas = ExtResource("1_waa25")
+region = Rect2(80, 16, 16, 16)
+
+[resource]
+script = ExtResource("2_oumpc")
+Id = "carrot"
+DisplayName = "Carrot"
+Category = 1
+Icon = SubResource("AtlasTexture_w3n26")

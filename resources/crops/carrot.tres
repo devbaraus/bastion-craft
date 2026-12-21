@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="CropData" format=3 uid="uid://b8s5ck8yr7soc"]
+
+[ext_resource type="Resource" uid="uid://cjljdhtklqpgx" path="res://resources/items/carrot_item.tres" id="1_vabgw"]
+[ext_resource type="Texture2D" uid="uid://bjp0xf8ghfi4a" path="res://assets/sprites/pixel-plains-crops/Carrot set.png" id="2_ch68r"]
+[ext_resource type="Script" uid="uid://b55t3q8vk0rhp" path="res://scripts/CropData.cs" id="2_uvyqs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vabgw"]
+atlas = ExtResource("2_ch68r")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvyqs"]
+atlas = ExtResource("2_ch68r")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ch68r"]
+atlas = ExtResource("2_ch68r")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42is3"]
+atlas = ExtResource("2_ch68r")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_waa25"]
+atlas = ExtResource("2_ch68r")
+region = Rect2(64, 16, 16, 16)
+
+[resource]
+script = ExtResource("2_uvyqs")
+Id = "carrot"
+DisplayName = "Carrot"
+Seconds = 15
+StageTextures = Array[Texture2D]([SubResource("AtlasTexture_vabgw"), SubResource("AtlasTexture_uvyqs"), SubResource("AtlasTexture_ch68r"), SubResource("AtlasTexture_42is3"), SubResource("AtlasTexture_waa25")])
+HarvestItem = ExtResource("1_vabgw")

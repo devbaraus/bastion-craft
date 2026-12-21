@@ -1,0 +1,198 @@
+using BastionCraft.systems;
+using Godot;
+
+namespace BastionCraft.scripts;
+
+public partial class Player : CharacterBody2D
+{
+	private const float TileSize = 16f;
+	private static readonly StringName MoveLeft = "move_left";
+	private static readonly StringName MoveRight = "move_right";
+	private static readonly StringName MoveUp = "move_up";
+	private static readonly StringName MoveDown = "move_down";
+
+	private static readonly StringName PrimaryAction = "primary_action";
+
+	[Export] private float _reachDistance = 20f;
+	private Vector2 _facing = Vector2.Right;
+
+	[Export] private GridManager _gridManager;
+	[Export] private CellHighlight _cellHighlight;
+	[Export] private FarmManager _farmManager;
+	[Export] private CropData _selectedCrop;
+	[Export] private int _harvestDamage = 1;
+	[Export] private float _speed = 60f;
+	[Export] private AnimatedSprite2D _characterSprite2D;
+	[Export] private AnimatedSprite2D _toolSprite2D;
+	[Export] private RayCast2D _raycast;
+	[Export] private int _impactFrame = 3;
+	[Export] private float _toolAnimationSpeed = 2f;
+
+	private Tool _tool = Tool.Hand;
+	private bool _isUsingTool;
+	private Vector2I _targetCell;
+	private Harvestable _targetHarvestable;
+
+	public ItemContainer Backpack { get; private set; }
+	[Export] public int BackpackCapacity = 50;
+
+
+	public override void _Ready()
+	{
+		Backpack = new ItemContainer(BackpackCapacity);
+		Backpack.Changed += PrintBackpack;
+
+		_toolSprite2D.Visible = false;
+		_toolSprite2D.FrameChanged += OnToolFrameChanged;
+		_toolSprite2D.AnimationFinished += OnToolAnimationFinished;
+	}
+
+	private void SelectTool(Tool tool)
+	{
+		if (_tool == tool)
+		{
+			return;
+		}
+
+		_tool = tool;
+		GD.Print($"Ferramenta: {_tool}"); // Temporário, até existir o HUD.
+	}
+
+	private void ApplyTool()
+	{
+		switch (_tool)
+		{
+			case Tool.Axe or Tool.Pickaxe when IsInstanceValid(_targetHarvestable):
+				_targetHarvestable.TakeHit(_tool, _harvestDamage);
+				break;
+			case Tool.Hoe:
+				_farmManager.TryTill(_targetCell);
+				break;
+			case Tool.Water:
+				_farmManager.TryWater(_targetCell);
+				break;
+			case Tool.Seeds:
+				_farmManager.TryPlant(_targetCell, _selectedCrop);
+				break;
+			case Tool.Scythe:
+				_farmManager.TryHarvest(_targetCell);
+				break;
+		}
+	}
+
+	private void UseTool()
+	{
+		if (_isUsingTool)
+		{
+			return;
+		}
+
+		var animation = GetToolAnimation(_tool);
+		if (animation == null)
+		{
+			ApplyTool();
+			return;
+		}
+
+		_isUsingTool = true;
+		_toolSprite2D.FlipH = _characterSprite2D.FlipH;
+		_toolSprite2D.Visible = true;
+		_toolSprite2D.SpeedScale = _toolAnimationSpeed;
+		_toolSprite2D.Play(animation);
+		_toolSprite2D.Frame = 0;
+	}
+
+	private static string GetToolAnimation(Tool tool) =>
+		tool switch
+		{
+			Tool.Axe => "axe",
+			Tool.Pickaxe => "pickaxe",
+			Tool.Hoe => "hoe",
+			Tool.Scythe => "scythe",
+			Tool.Water => "water",
+			_ => null,
+		};
+
+	private void OnToolFrameChanged()
+	{
+		if (_isUsingTool && _toolSprite2D.Frame == _impactFrame)
+		{
+			ApplyTool();
+		}
+	}
+
+	private void OnToolAnimationFinished()
+	{
+		_isUsingTool = false;
+		_toolSprite2D.Visible = false;
+	}
+
+	private void UpdateTarget()
+	{
+		_raycast.ForceRaycastUpdate();
+		_targetHarvestable = _raycast.GetCollider() as Harvestable;
+
+		var targetPosition = _targetHarvestable?.GlobalPosition ??
+		                     _raycast.GlobalPosition + _facing * TileSize;
+
+		_targetCell = _gridManager.WorldToCell(targetPosition);
+		_cellHighlight.GlobalPosition = _gridManager.CellToWorld(_targetCell);
+		_cellHighlight.Visible = _gridManager.IsInside(_targetCell);
+		SelectTool(_targetHarvestable?.RequiredTool ?? _farmManager.GetToolFor(_targetCell));
+	}
+
+
+	public override void _PhysicsProcess(double delta)
+	{
+		if (_isUsingTool)
+		{
+			Velocity = Vector2.Zero;
+			return;
+		}
+
+		Vector2 direction = Input.GetVector(MoveLeft, MoveRight, MoveUp, MoveDown);
+
+		if (direction != Vector2.Zero)
+		{
+			_facing = direction.Normalized();
+			_raycast.TargetPosition = _facing * _reachDistance;
+		}
+
+		Velocity = direction * _speed;
+		MoveAndSlide();
+		UpdateTarget();
+	}
+
+	public override void _UnhandledInput(InputEvent @event)
+	{
+		if (@event.IsActionPressed(PrimaryAction))
+		{
+			UseTool();
+		}
+	}
+
+	public override void _Process(double delta)
+	{
+		if (Velocity.X != 0)
+		{
+			_characterSprite2D.FlipH = Velocity.X < 0;
+		}
+
+		if (Velocity != Vector2.Zero)
+		{
+			_characterSprite2D.Play("walk");
+		}
+		else
+		{
+			_characterSprite2D.Play("idle");
+		}
+	}
+
+	private void PrintBackpack()
+	{
+		foreach (var (item, count) in Backpack.Items)
+		{
+			GD.Print($"{item.DisplayName}: {count}");
+		}
+	}
+}

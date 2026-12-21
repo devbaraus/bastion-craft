@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://loxinc2pklb1"]
+
+[ext_resource type="Script" uid="uid://clfejb2seepcw" path="res://scripts/Crop.cs" id="1_cerhy"]
+[ext_resource type="PackedScene" uid="uid://b5dntf64qtlll" path="res://entities/item_drop.tscn" id="2_kudff"]
+
+[node name="Crop" type="Node2D" unique_id=755950059 node_paths=PackedStringArray("_sprite")]
+script = ExtResource("1_cerhy")
+_sprite = NodePath("Sprite2D")
+_dropScene = ExtResource("2_kudff")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1370004294]

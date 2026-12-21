@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://bl6ly4db2phv8"]
+
+[ext_resource type="Script" uid="uid://dyxwv4tiukcwj" path="res://scripts/ItemResource.cs" id="1_nmid8"]
+[ext_resource type="Texture2D" uid="uid://dn4x18f3chloo" path="res://assets/sprites/pixel-plains-base/Items.png" id="1_w3n26"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3n26"]
+atlas = ExtResource("1_w3n26")
+region = Rect2(0, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_nmid8")
+Id = "wood"
+DisplayName = "Wood"
+Icon = SubResource("AtlasTexture_w3n26")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" format=3 uid="uid://m312gef15266"]
+
+[ext_resource type="Texture2D" uid="uid://dn4x18f3chloo" path="res://assets/sprites/pixel-plains-base/Items.png" id="1_k5y8h"]
+[ext_resource type="Script" uid="uid://dyxwv4tiukcwj" path="res://scripts/ItemResource.cs" id="2_g10cq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3n26"]
+atlas = ExtResource("1_k5y8h")
+region = Rect2(32, 80, 16, 16)
+
+[resource]
+script = ExtResource("2_g10cq")
+Id = "rock"
+DisplayName = "Rock"
+Icon = SubResource("AtlasTexture_w3n26")

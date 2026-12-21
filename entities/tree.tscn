@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://d4j1e282akejf"]
+
+[ext_resource type="Script" uid="uid://up0oj0skqerq" path="res://scripts/Harvestable.cs" id="1_mac5r"]
+[ext_resource type="Texture2D" uid="uid://bfo03t8t534my" path="res://assets/sprites/pixel-plains-base/Basic Tiles 4 (Trees & Bushes, no shadow).png" id="2_ows8r"]
+[ext_resource type="PackedScene" uid="uid://b5dntf64qtlll" path="res://entities/item_drop.tscn" id="2_t082h"]
+[ext_resource type="Resource" uid="uid://bl6ly4db2phv8" path="res://resources/items/wood.tres" id="3_7cepa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qslfc"]
+atlas = ExtResource("2_ows8r")
+region = Rect2(344, 0, 31, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t082h"]
+size = Vector2(22, 8)
+
+[node name="Tree" type="StaticBody2D" unique_id=1602612641 node_paths=PackedStringArray("_sprite")]
+collision_layer = 3
+script = ExtResource("1_mac5r")
+_sprite = NodePath("Sprite2D")
+_requiredTool = 5
+_dropScene = ExtResource("2_t082h")
+_dropItem = ExtResource("3_7cepa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=648912904]
+position = Vector2(-1, -16)
+texture = SubResource("AtlasTexture_qslfc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1902588928]
+shape = SubResource("RectangleShape2D_t082h")
