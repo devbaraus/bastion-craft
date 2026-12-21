@@ -1,0 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+
+# Binary files: editors must not change encoding or line endings.
+[*.{png,jpg,jpeg,gif,webp,bmp,tga,ico,icns,hdr,exr,dds,ktx,ktx2,ase,aseprite,psd,kra,xcf,wav,ogg,mp3,flac,aif,aiff,m4a,ogv,mp4,webm,mov,avi,mkv,ttf,otf,woff,woff2,glb,fbx,blend,res,scn,pck,dll,exe,pdb,so,dylib,a,lib,wasm,bin,zip,rar,7z,gz,unitypackage,pdf}]
+charset = unset
+end_of_line = unset
+
+# C#: formatted by CSharpier (tabs, like the scripts Godot generates).
+[*.{cs,csx}]
+indent_style = tab
+indent_size = 4
+max_line_length = 100
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{csproj,props,targets,slnx}]
+indent_style = space
+indent_size = 2

@@ -1,0 +1,78 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Binary files: never convert EOL, diff or merge as text.
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.bmp binary
+*.tga binary
+*.ico binary
+*.icns binary
+*.hdr binary
+*.exr binary
+*.dds binary
+*.ktx binary
+*.ktx2 binary
+
+# Art sources
+*.ase binary
+*.aseprite binary
+*.psd binary
+*.kra binary
+*.xcf binary
+
+# Audio
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.flac binary
+*.aif binary
+*.aiff binary
+*.m4a binary
+
+# Video
+*.ogv binary
+*.mp4 binary
+*.webm binary
+*.mov binary
+*.avi binary
+*.mkv binary
+
+# Fonts
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# 3D models
+*.glb binary
+*.fbx binary
+*.blend binary
+
+# Godot binary resources and packs
+*.res binary
+*.scn binary
+*.pck binary
+
+# Libraries and executables
+*.dll binary
+*.exe binary
+*.pdb binary
+*.so binary
+*.dylib binary
+*.a binary
+*.lib binary
+*.wasm binary
+*.bin binary
+
+# Archives and documents
+*.zip binary
+*.rar binary
+*.7z binary
+*.gz binary
+*.unitypackage binary
+*.pdf binary

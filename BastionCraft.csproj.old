@@ -1,0 +1,20 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net9.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="addons\" />
+    <Folder Include="autoload\" />
+    <Folder Include="data\" />
+    <Folder Include="entities\" />
+    <Folder Include="resources\" />
+    <Folder Include="scenes\" />
+    <Folder Include="scripts\" />
+    <Folder Include="ui\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include=".mcp.json" />
+  </ItemGroup>
+</Project>

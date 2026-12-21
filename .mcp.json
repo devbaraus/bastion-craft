@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "aseprite": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "\"D:\\aseprite\\build\\bin\\aseprite.exe\"",
+        "run",
+        "-m",
+        "aseprite_mcp"
+      ]
+    }
+  }
+}
