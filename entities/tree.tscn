@@ -4,13 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://bfo03t8t534my" path="res://assets/sprites/pixel-plains-base/Basic Tiles 4 (Trees & Bushes, no shadow).png" id="2_ows8r"]
 [ext_resource type="PackedScene" uid="uid://b5dntf64qtlll" path="res://entities/item_drop.tscn" id="2_t082h"]
 [ext_resource type="Resource" uid="uid://bl6ly4db2phv8" path="res://resources/items/wood.tres" id="3_7cepa"]
+[ext_resource type="Script" uid="uid://dr4qkbc2pqa26" path="res://scripts/FadeWhenBehind.cs" id="5_7cepa"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qslfc"]
 atlas = ExtResource("2_ows8r")
 region = Rect2(344, 0, 31, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t082h"]
-size = Vector2(22, 8)
+size = Vector2(16, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mn0cq"]
+size = Vector2(27, 31)
 
 [node name="Tree" type="StaticBody2D" unique_id=1602612641 node_paths=PackedStringArray("_sprite")]
 collision_layer = 3
@@ -21,8 +25,19 @@ _dropScene = ExtResource("2_t082h")
 _dropItem = ExtResource("3_7cepa")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=648912904]
-position = Vector2(-1, -16)
+position = Vector2(-1, -12)
 texture = SubResource("AtlasTexture_qslfc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1902588928]
 shape = SubResource("RectangleShape2D_t082h")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=590652925 node_paths=PackedStringArray("_target")]
+position = Vector2(0, 4)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("5_7cepa")
+_target = NodePath("../Sprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=433684533]
+position = Vector2(-0.5, -19.5)
+shape = SubResource("RectangleShape2D_mn0cq")

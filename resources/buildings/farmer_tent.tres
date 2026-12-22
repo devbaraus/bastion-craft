@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://vcvqs4gwytok"]
+
+[ext_resource type="PackedScene" uid="uid://drcan5f16y2c2" path="res://entities/farmer_tent.tscn" id="1_2cqk2"]
+[ext_resource type="Script" uid="uid://c5c5a4b84x5q3" path="res://scripts/BuildingData.cs" id="2_7b4c4"]
+
+[resource]
+script = ExtResource("2_7b4c4")
+Id = "farmer_tent"
+DisplayName = "Farmer Tent"
+Scene = ExtResource("1_2cqk2")
+Size = Vector2i(3, 2)

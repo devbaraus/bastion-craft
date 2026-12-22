@@ -17,6 +17,7 @@ public partial class Player : CharacterBody2D
 	private Vector2 _facing = Vector2.Right;
 
 	[Export] private ProgressManager _progressManager;
+	[Export] private BuildManager _buildManager;
 	[Export] private GridManager _gridManager;
 	[Export] private CellHighlight _cellHighlight;
 	[Export] private FarmManager _farmManager;
@@ -28,6 +29,8 @@ public partial class Player : CharacterBody2D
 	[Export] private RayCast2D _raycast;
 	[Export] private int _impactFrame = 3;
 	[Export] private float _toolAnimationSpeed = 2f;
+
+	public Vector2I CurrentCell => _gridManager.WorldToCell(GlobalPosition);
 
 	public event ToolChangedEventHandler ToolChanged;
 
@@ -140,7 +143,14 @@ public partial class Player : CharacterBody2D
 		                     _raycast.GlobalPosition + _facing * TileSize;
 
 		_targetCell = _gridManager.WorldToCell(targetPosition);
-		_cellHighlight.GlobalPosition = _gridManager.CellToWorld(_targetCell);
+
+		if (_buildManager.IsBuilding)
+		{
+			_buildManager.UpdatePreview(_targetCell, CurrentCell);
+			return;
+		}
+
+		_cellHighlight.ShowArea(_gridManager.CellToWorld(_targetCell), Vector2I.One, Colors.White);
 		_cellHighlight.Visible = _gridManager.IsInside(_targetCell);
 		SelectTool(_targetHarvestable?.RequiredTool ?? _farmManager.GetToolFor(_targetCell));
 	}
@@ -169,10 +179,18 @@ public partial class Player : CharacterBody2D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
-		if (@event.IsActionPressed(PrimaryAction))
+		if (!@event.IsActionPressed(PrimaryAction))
 		{
-			UseTool();
+			return;
 		}
+
+		if (_buildManager.IsBuilding)
+		{
+			_buildManager.TryPlace(_targetCell, CurrentCell);
+			return;
+		}
+
+		UseTool();
 	}
 
 	public override void _Process(double delta)

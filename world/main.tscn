@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://hlcfb6ecibby" path="res://scripts/CellHighlight.cs" id="1_cmo1i"]
 [ext_resource type="Script" uid="uid://cnu2oxrri0luk" path="res://systems/ProgressManager.cs" id="1_e63cu"]
 [ext_resource type="Texture2D" uid="uid://th1rfkokgp2f" path="res://assets/sprites/pixel-plains-base/Basic Tiles 1.png" id="1_gjxf3"]
+[ext_resource type="Script" uid="uid://b65f4mdqtljqf" path="res://systems/BuildManager.cs" id="1_h1iki"]
 [ext_resource type="Script" uid="uid://bq153uxvbqcky" path="res://systems/GridManager.cs" id="1_hyim0"]
+[ext_resource type="Resource" uid="uid://vcvqs4gwytok" path="res://resources/buildings/farmer_tent.tres" id="2_nikgi"]
 [ext_resource type="PackedScene" uid="uid://xc2tw8ttadyd" path="res://entities/player.tscn" id="3_4f7fj"]
 [ext_resource type="Script" uid="uid://dssxsuusvdl4" path="res://systems/FarmManager.cs" id="3_04q08"]
 [ext_resource type="PackedScene" uid="uid://d4j1e282akejf" path="res://entities/tree.tscn" id="4_spvjk"]
@@ -12,6 +14,7 @@
 [ext_resource type="TileSet" uid="uid://b4aui3ftfc2fy" path="res://resources/tilesets/soil_tileset.tres" id="5_op3e8"]
 [ext_resource type="PackedScene" uid="uid://hk2gb43jb78b" path="res://entities/rock.tscn" id="7_04q08"]
 [ext_resource type="Resource" uid="uid://b8s5ck8yr7soc" path="res://resources/crops/carrot.tres" id="7_qnd6n"]
+[ext_resource type="Script" uid="uid://coaenaqygghtw" path="res://scripts/BuildPreview.cs" id="12_nikgi"]
 [ext_resource type="Script" uid="uid://bf4v6mug23kku" path="res://ui/Hud.cs" id="12_vid1e"]
 [ext_resource type="Texture2D" uid="uid://gl4g45l6ls5h" path="res://assets/sprites/pixel-plains-anims/TOOLS SPRITES/Tools v2.png" id="13_8q2wj"]
 [ext_resource type="PackedScene" uid="uid://c6boe4q17e2ls" path="res://ui/item_slot.tscn" id="13_tp5tb"]
@@ -657,6 +660,14 @@ region = Rect2(352, 480, 55, 10)
 
 [node name="Main" type="Node2D" unique_id=2138003107]
 
+[node name="BuildManager" type="Node" parent="." unique_id=1164514955 node_paths=PackedStringArray("_gridManager", "_entities", "_cellHighlight", "_preview")]
+script = ExtResource("1_h1iki")
+_gridManager = NodePath("../GridManager")
+_entities = NodePath("../Entities")
+_selected = ExtResource("2_nikgi")
+_cellHighlight = NodePath("../CellHighlight")
+_preview = NodePath("../BuildPreview")
+
 [node name="ProgressManager" type="Node" parent="." unique_id=1699044762]
 script = ExtResource("1_e63cu")
 
@@ -688,12 +699,16 @@ script = ExtResource("1_cmo1i")
 [node name="Entities" type="Node2D" parent="." unique_id=1746748915]
 y_sort_enabled = true
 
-[node name="Player" parent="Entities" unique_id=1937458735 node_paths=PackedStringArray("_progressManager", "_gridManager", "_cellHighlight", "_farmManager") instance=ExtResource("3_4f7fj")]
+[node name="Player" parent="Entities" unique_id=1937458735 node_paths=PackedStringArray("_progressManager", "_buildManager", "_gridManager", "_cellHighlight", "_farmManager") instance=ExtResource("3_4f7fj")]
 _progressManager = NodePath("../../ProgressManager")
+_buildManager = NodePath("../../BuildManager")
 _gridManager = NodePath("../../GridManager")
 _cellHighlight = NodePath("../../CellHighlight")
 _farmManager = NodePath("../../FarmManager")
 _selectedCrop = ExtResource("7_qnd6n")
+
+[node name="BuildPreview" type="Node2D" parent="." unique_id=460236435]
+script = ExtResource("12_nikgi")
 
 [node name="HarvestableSpawner" type="Node2D" parent="." unique_id=1590215087 node_paths=PackedStringArray("_gridManager", "_entities")]
 script = ExtResource("5_gu74f")

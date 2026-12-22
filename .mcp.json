@@ -4,11 +4,14 @@
       "command": "uv",
       "args": [
         "--directory",
-        "\"D:\\aseprite\\build\\bin\\aseprite.exe\"",
+        "D:\\aseprite-mcp",
         "run",
         "-m",
         "aseprite_mcp"
-      ]
+      ],
+      "env": {
+        "ASEPRITE_PATH": "D:\\aseprite\\build\\bin\\aseprite.exe"
+      }
     }
   }
 }

@@ -1,0 +1,12 @@
+﻿using Godot;
+
+namespace BastionCraft.scripts;
+
+[GlobalClass]
+public partial class BuildingData : Resource
+{
+	[Export] public string Id { get; set; }
+	[Export] public string DisplayName { get; set; }
+	[Export] public PackedScene Scene { get; set; }
+	[Export] public Vector2I Size { get; set; } = Vector2I.One;
+}

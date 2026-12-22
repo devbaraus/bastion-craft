@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://drcan5f16y2c2"]
+
+[ext_resource type="Script" uid="uid://l1i6faj5q38o" path="res://scripts/Building.cs" id="1_2rl63"]
+[ext_resource type="Texture2D" uid="uid://d107sso4jxorb" path="res://assets/sprites/buildings/farm_tent.png" id="1_yvddj"]
+[ext_resource type="Script" uid="uid://dr4qkbc2pqa26" path="res://scripts/FadeWhenBehind.cs" id="2_d5q08"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d5q08"]
+size = Vector2(38, 21)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=691086155 node_paths=PackedStringArray("Sprite")]
+script = ExtResource("1_2rl63")
+Sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=642620402]
+position = Vector2(0, -20)
+texture = ExtResource("1_yvddj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=155100472]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_d5q08")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1262661563 node_paths=PackedStringArray("_target")]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("2_d5q08")
+_target = NodePath("../Sprite2D")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=29639683]
+position = Vector2(8.046627e-07, -32)
+scale = Vector2(1.9000002, -1.1)
+polygon = PackedVector2Array(9.999998, -9.999998, -4.235066e-07, 7.272726, -9.999998, -9.999998)

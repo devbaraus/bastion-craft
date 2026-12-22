@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://da8kkaqwjavyt"]
+
+[ext_resource type="PackedScene" uid="uid://s1fpsora7b6d" path="res://entities/villager_house.tscn" id="1_xnem1"]
+[ext_resource type="Script" uid="uid://c5c5a4b84x5q3" path="res://scripts/BuildingData.cs" id="2_8ns2r"]
+
+[resource]
+script = ExtResource("2_8ns2r")
+Id = "villager_house"
+DisplayName = "Villager House"
+Scene = ExtResource("1_xnem1")
+Size = Vector2i(6, 4)

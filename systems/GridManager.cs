@@ -3,7 +3,7 @@ using Godot;
 
 namespace BastionCraft.systems;
 
-public partial class GridManager: Node2D
+public partial class GridManager : Node2D
 {
 	private const int GroundSourceId = 0;
 	[Export] private TileMapLayer _groundLayer;
@@ -71,4 +71,46 @@ public partial class GridManager: Node2D
 			TerrainType.DarkGrass => new Vector2I(21, 10),
 			_ => new Vector2I(26, 7),
 		};
+
+	public bool IsAreaFree(Rect2I area)
+	{
+		for (var x = area.Position.X; x < area.End.X; x++)
+		{
+			for (var y = area.Position.Y; y < area.End.Y; y++)
+			{
+				if (!IsFree(new Vector2I(x, y)))
+				{
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	public bool TryOccupyArea(Rect2I area, Node2D occupant)
+	{
+		if (!IsAreaFree(area))
+		{
+			return false;
+		}
+
+		for (var x = area.Position.X; x < area.End.X; x++)
+		{
+			for (var y = area.Position.Y; y < area.End.Y; y++)
+			{
+				TryOccupy(new Vector2I(x, y), occupant);
+			}
+		}
+
+		return true;
+	}
+
+	// Ponto do mundo no meio da borda de baixo da área: a origem do prédio.
+	public Vector2 GetAreaBottomCenter(Rect2I area)
+	{
+		Vector2 tileSize = _groundLayer.TileSet.TileSize;
+		var topLeft = CellToWorld(area.Position) - tileSize / 2;
+		return topLeft + new Vector2(area.Size.X * tileSize.X / 2, area.Size.Y * tileSize.Y);
+	}
 }
