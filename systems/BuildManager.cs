@@ -37,14 +37,18 @@ public partial class BuildManager: Node
 		}
 	}
 
-	public void UpdatePreview(Vector2I anchor, Vector2I blockedCell)
+	public bool CanAfford(StorageContainer storage) => storage.HasItems(_selected.Cost);
+
+
+	public void UpdatePreview(Vector2I anchor, Vector2I blockedCell, StorageContainer storage)
 	{
 		var area = GetFootprint(anchor);
 		var canPlace = CanPlace(area, blockedCell);
-		var color = canPlace ? Colors.LimeGreen : Colors.Red;
+		var canAfford = CanAfford(storage);
+		var color = !canPlace ? Colors.Red : !canAfford ? Colors.Orange : Colors.LimeGreen;
 
 		_cellHighlight.ShowArea(_gridManager.CellToWorld(area.Position), area.Size, color);
-		_preview.ShowBuilding(_selected, _gridManager.GetAreaBottomCenter(area), canPlace);
+		_preview.ShowBuilding(_selected, _gridManager.GetAreaBottomCenter(area), canPlace && canAfford);
 	}
 
 	// A célula mirada é o meio da base; o prédio cresce para cima e para os lados.
@@ -58,11 +62,11 @@ public partial class BuildManager: Node
 	public bool CanPlace(Rect2I area, Vector2I blockedCell) =>
 		!area.HasPoint(blockedCell) && _gridManager.IsAreaFree(area);
 
-	public bool TryPlace(Vector2I anchor, Vector2I blockedCell)
+	public bool TryPlace(Vector2I anchor, Vector2I blockedCell, StorageContainer storage)
 	{
 		var area = GetFootprint(anchor);
 
-		if (!CanPlace(area, blockedCell))
+		if (!CanPlace(area, blockedCell) || !storage.TryRemoveAll(_selected.Cost))
 		{
 			return false;
 		}
@@ -76,4 +80,5 @@ public partial class BuildManager: Node
 		IsBuilding = false;
 		return true;
 	}
+
 }

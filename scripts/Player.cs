@@ -146,7 +146,7 @@ public partial class Player : CharacterBody2D
 
 		if (_buildManager.IsBuilding)
 		{
-			_buildManager.UpdatePreview(_targetCell, CurrentCell);
+			_buildManager.UpdatePreview(_targetCell, CurrentCell, Backpack);
 			return;
 		}
 
@@ -186,7 +186,7 @@ public partial class Player : CharacterBody2D
 
 		if (_buildManager.IsBuilding)
 		{
-			_buildManager.TryPlace(_targetCell, CurrentCell);
+			_buildManager.TryPlace(_targetCell, CurrentCell, Backpack);
 			return;
 		}
 
@@ -220,5 +220,4 @@ public partial class Player : CharacterBody2D
 		_progressManager.AddExperience(item.ExperiencePoints);
 		return true;
 	}
-
 }

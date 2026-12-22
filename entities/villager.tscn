@@ -449,3 +449,4 @@ animation = &"water"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=884202190]
 position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_r7pfl")
+disabled = true

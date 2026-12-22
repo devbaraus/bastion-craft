@@ -23,6 +23,10 @@ public class StorageContainer
 
 	public int GetCount(ItemResource item) => _items.GetValueOrDefault(item);
 
+	public bool HasItems(IEnumerable<KeyValuePair<ItemResource, int>> items) =>
+		items.All(pair => GetCount(pair.Key) >= pair.Value);
+
+
 	// Devolve quanto coube de fato.
 	public int Add(ItemResource item, int amount)
 	{
@@ -48,6 +52,26 @@ public class StorageContainer
 		if (_items[item] == 0)
 		{
 			_items.Remove(item);
+		}
+
+		Changed?.Invoke();
+		return true;
+	}
+
+	public bool TryRemoveAll(IEnumerable<KeyValuePair<ItemResource, int>> items)
+	{
+		if (!HasItems(items))
+		{
+			return false;
+		}
+
+		foreach (var (item, amount) in items)
+		{
+			_items[item] -= amount;
+			if (_items[item] == 0)
+			{
+				_items.Remove(item);
+			}
 		}
 
 		Changed?.Invoke();
