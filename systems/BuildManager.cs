@@ -68,10 +68,11 @@ public partial class BuildManager: Node
 		}
 
 		var building = _selected.Scene.Instantiate<Building>();
-		building.Initialize(_selected, area);
+		building.Initialize(_selected, area, _gridManager);
 		_gridManager.TryOccupyArea(area, building);
 		building.Position = _entities.ToLocal(_gridManager.GetAreaBottomCenter(area));
 		_entities.AddChild(building);
+		building.OnBuilt();
 		IsBuilding = false;
 		return true;
 	}

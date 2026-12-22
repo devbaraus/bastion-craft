@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://th1rfkokgp2f" path="res://assets/sprites/pixel-plains-base/Basic Tiles 1.png" id="1_gjxf3"]
 [ext_resource type="Script" uid="uid://b65f4mdqtljqf" path="res://systems/BuildManager.cs" id="1_h1iki"]
 [ext_resource type="Script" uid="uid://bq153uxvbqcky" path="res://systems/GridManager.cs" id="1_hyim0"]
-[ext_resource type="Resource" uid="uid://vcvqs4gwytok" path="res://resources/buildings/farmer_tent.tres" id="2_nikgi"]
+[ext_resource type="Resource" uid="uid://da8kkaqwjavyt" path="res://resources/buildings/villager_house.tres" id="2_nikgi"]
 [ext_resource type="PackedScene" uid="uid://xc2tw8ttadyd" path="res://entities/player.tscn" id="3_4f7fj"]
 [ext_resource type="Script" uid="uid://dssxsuusvdl4" path="res://systems/FarmManager.cs" id="3_04q08"]
 [ext_resource type="PackedScene" uid="uid://d4j1e282akejf" path="res://entities/tree.tscn" id="4_spvjk"]
