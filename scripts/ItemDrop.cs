@@ -46,7 +46,7 @@ public partial class ItemDrop : Area2D
 		GlobalPosition = GlobalPosition.MoveToward(targetPosition, _flySpeed * (float)delta);
 
 		if (GlobalPosition.DistanceTo(targetPosition) <= _collectDistance
-		    && _target.Backpack.Add(_item, 1) > 0)
+		    && _target.TryCollect(_item))
 		{
 			QueueFree();
 		}

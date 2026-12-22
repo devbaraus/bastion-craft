@@ -10,7 +10,6 @@
     <Folder Include="entities\" />
     <Folder Include="resources\" />
     <Folder Include="scenes\" />
-    <Folder Include="ui\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include=".mcp.json" />

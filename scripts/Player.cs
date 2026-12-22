@@ -16,6 +16,7 @@ public partial class Player : CharacterBody2D
 	[Export] private float _reachDistance = 20f;
 	private Vector2 _facing = Vector2.Right;
 
+	[Export] private ProgressManager _progressManager;
 	[Export] private GridManager _gridManager;
 	[Export] private CellHighlight _cellHighlight;
 	[Export] private FarmManager _farmManager;
@@ -28,19 +29,21 @@ public partial class Player : CharacterBody2D
 	[Export] private int _impactFrame = 3;
 	[Export] private float _toolAnimationSpeed = 2f;
 
-	private Tool _tool = Tool.Hand;
+	public event ToolChangedEventHandler ToolChanged;
+
+	public Tool CurrentTool { get; private set; }
+
 	private bool _isUsingTool;
 	private Vector2I _targetCell;
 	private Harvestable _targetHarvestable;
 
-	public ItemContainer Backpack { get; private set; }
+	public StorageContainer Backpack { get; private set; }
 	[Export] public int BackpackCapacity = 50;
 
 
 	public override void _Ready()
 	{
-		Backpack = new ItemContainer(BackpackCapacity);
-		Backpack.Changed += PrintBackpack;
+		Backpack = new StorageContainer(BackpackCapacity);
 
 		_toolSprite2D.Visible = false;
 		_toolSprite2D.FrameChanged += OnToolFrameChanged;
@@ -49,21 +52,22 @@ public partial class Player : CharacterBody2D
 
 	private void SelectTool(Tool tool)
 	{
-		if (_tool == tool)
+		if (CurrentTool == tool)
 		{
 			return;
 		}
 
-		_tool = tool;
-		GD.Print($"Ferramenta: {_tool}"); // Temporário, até existir o HUD.
+		CurrentTool = tool;
+		ToolChanged?.Invoke(tool);
+		GD.Print($"Ferramenta: {CurrentTool}"); // Temporário, até existir o HUD.
 	}
 
 	private void ApplyTool()
 	{
-		switch (_tool)
+		switch (CurrentTool)
 		{
 			case Tool.Axe or Tool.Pickaxe when IsInstanceValid(_targetHarvestable):
-				_targetHarvestable.TakeHit(_tool, _harvestDamage);
+				_targetHarvestable.TakeHit(CurrentTool, _harvestDamage);
 				break;
 			case Tool.Hoe:
 				_farmManager.TryTill(_targetCell);
@@ -87,7 +91,7 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
-		var animation = GetToolAnimation(_tool);
+		var animation = GetToolAnimation(CurrentTool);
 		if (animation == null)
 		{
 			ApplyTool();
@@ -188,11 +192,15 @@ public partial class Player : CharacterBody2D
 		}
 	}
 
-	private void PrintBackpack()
+	public bool TryCollect(ItemResource item)
 	{
-		foreach (var (item, count) in Backpack.Items)
+		if (Backpack.Add(item, 1) == 0)
 		{
-			GD.Print($"{item.DisplayName}: {count}");
+			return false;
 		}
+
+		_progressManager.AddExperience(item.ExperiencePoints);
+		return true;
 	}
+
 }

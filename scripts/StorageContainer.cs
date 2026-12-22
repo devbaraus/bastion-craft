@@ -4,16 +4,16 @@ using System.Linq;
 
 namespace BastionCraft.scripts;
 
-public class ItemContainer
+public class StorageContainer
 {
 	private readonly Dictionary<ItemResource, int> _items = new();
 
-	public ItemContainer(int capacity)
+	public StorageContainer(int capacity)
 	{
 		Capacity = capacity;
 	}
 
-	public event Action Changed;
+	public event ItemsChangedEventHandler Changed;
 
 	public int Capacity { get; }
 	public int UsedSpace => _items.Values.Sum();

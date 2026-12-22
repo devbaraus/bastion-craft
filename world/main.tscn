@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6iwqb71ru8ro"]
 
 [ext_resource type="Script" uid="uid://hlcfb6ecibby" path="res://scripts/CellHighlight.cs" id="1_cmo1i"]
+[ext_resource type="Script" uid="uid://cnu2oxrri0luk" path="res://systems/ProgressManager.cs" id="1_e63cu"]
 [ext_resource type="Texture2D" uid="uid://th1rfkokgp2f" path="res://assets/sprites/pixel-plains-base/Basic Tiles 1.png" id="1_gjxf3"]
 [ext_resource type="Script" uid="uid://bq153uxvbqcky" path="res://systems/GridManager.cs" id="1_hyim0"]
 [ext_resource type="PackedScene" uid="uid://xc2tw8ttadyd" path="res://entities/player.tscn" id="3_4f7fj"]
@@ -11,6 +12,11 @@
 [ext_resource type="TileSet" uid="uid://b4aui3ftfc2fy" path="res://resources/tilesets/soil_tileset.tres" id="5_op3e8"]
 [ext_resource type="PackedScene" uid="uid://hk2gb43jb78b" path="res://entities/rock.tscn" id="7_04q08"]
 [ext_resource type="Resource" uid="uid://b8s5ck8yr7soc" path="res://resources/crops/carrot.tres" id="7_qnd6n"]
+[ext_resource type="Script" uid="uid://bf4v6mug23kku" path="res://ui/Hud.cs" id="12_vid1e"]
+[ext_resource type="Texture2D" uid="uid://gl4g45l6ls5h" path="res://assets/sprites/pixel-plains-anims/TOOLS SPRITES/Tools v2.png" id="13_8q2wj"]
+[ext_resource type="PackedScene" uid="uid://c6boe4q17e2ls" path="res://ui/item_slot.tscn" id="13_tp5tb"]
+[ext_resource type="Texture2D" uid="uid://bjp0xf8ghfi4a" path="res://assets/sprites/pixel-plains-crops/Carrot set.png" id="14_60vd7"]
+[ext_resource type="Texture2D" uid="uid://bsrguowssej2g" path="res://assets/sprites/dungeon-gathering-ui/Menu system.png" id="17_s8tpt"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8ektv"]
 noise_type = 4
@@ -617,7 +623,42 @@ terrain_set_0/terrain_0/name = "soil"
 terrain_set_0/terrain_0/color = Color(0.5, 0.34375, 0.25, 1)
 sources/0 = SubResource("TileSetAtlasSource_vid1e")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_pnvfq"]
+atlas = ExtResource("13_8q2wj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ipyw"]
+atlas = ExtResource("13_8q2wj")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx2ut"]
+atlas = ExtResource("13_8q2wj")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rr0hf"]
+atlas = ExtResource("13_8q2wj")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyf17"]
+atlas = ExtResource("13_8q2wj")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v034a"]
+atlas = ExtResource("14_60vd7")
+region = Rect2(144, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e63cu"]
+atlas = ExtResource("17_s8tpt")
+region = Rect2(288, 496, 55, 10)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8tpt"]
+atlas = ExtResource("17_s8tpt")
+region = Rect2(352, 480, 55, 10)
+
 [node name="Main" type="Node2D" unique_id=2138003107]
+
+[node name="ProgressManager" type="Node" parent="." unique_id=1699044762]
+script = ExtResource("1_e63cu")
 
 [node name="GridManager" type="Node2D" parent="." unique_id=1365269249 node_paths=PackedStringArray("_groundLayer")]
 script = ExtResource("1_hyim0")
@@ -647,7 +688,8 @@ script = ExtResource("1_cmo1i")
 [node name="Entities" type="Node2D" parent="." unique_id=1746748915]
 y_sort_enabled = true
 
-[node name="Player" parent="Entities" unique_id=1937458735 node_paths=PackedStringArray("_gridManager", "_cellHighlight", "_farmManager") instance=ExtResource("3_4f7fj")]
+[node name="Player" parent="Entities" unique_id=1937458735 node_paths=PackedStringArray("_progressManager", "_gridManager", "_cellHighlight", "_farmManager") instance=ExtResource("3_4f7fj")]
+_progressManager = NodePath("../../ProgressManager")
 _gridManager = NodePath("../../GridManager")
 _cellHighlight = NodePath("../../CellHighlight")
 _farmManager = NodePath("../../FarmManager")
@@ -664,3 +706,92 @@ _grassTreeChance = 0.02
 _rockChance = 0.01
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1977084326]
+
+[node name="Hud" type="Control" parent="HUD" unique_id=630065332 node_paths=PackedStringArray("_player", "_toolSlot", "_backpackBar", "_capacityLabel", "_progressManager", "_experienceBar", "_levelLabel")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("12_vid1e")
+_player = NodePath("../../Entities/Player")
+_slotScene = ExtResource("13_tp5tb")
+_toolSlot = NodePath("ItemSlot")
+_backpackBar = NodePath("BackpackBar")
+_capacityLabel = NodePath("CapacityLabel")
+_progressManager = NodePath("../../ProgressManager")
+_experienceBar = NodePath("ExperienceBar")
+_levelLabel = NodePath("ExperienceBar/LevelLabel")
+_axeIcon = SubResource("AtlasTexture_pnvfq")
+_pickaxeIcon = SubResource("AtlasTexture_4ipyw")
+_hoeIcon = SubResource("AtlasTexture_gx2ut")
+_scytheIcon = SubResource("AtlasTexture_rr0hf")
+_waterIcon = SubResource("AtlasTexture_oyf17")
+_seedsIcon = SubResource("AtlasTexture_v034a")
+
+[node name="ItemSlot" parent="HUD/Hud" unique_id=2033562039 instance=ExtResource("13_tp5tb")]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 26.0
+offset_bottom = 26.0
+
+[node name="BackpackBar" type="HBoxContainer" parent="HUD/Hud" unique_id=399486225]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -12.0
+offset_top = -42.0
+offset_right = 12.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 2
+
+[node name="CapacityLabel" type="Label" parent="HUD/Hud" unique_id=2057591674]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 12.0
+grow_horizontal = 0
+
+[node name="ExperienceBar" type="TextureProgressBar" parent="HUD/Hud" unique_id=2003768986]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -14.0
+offset_right = 80.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 2
+stretch_margin_right = 2
+stretch_margin_bottom = 2
+texture_under = SubResource("AtlasTexture_e63cu")
+texture_progress = SubResource("AtlasTexture_s8tpt")
+
+[node name="LevelLabel" type="Label" parent="HUD/Hud/ExperienceBar" unique_id=45288986]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 4.0
+offset_top = -6.0
+offset_right = 44.0
+offset_bottom = 6.0
+grow_vertical = 2
+text = "99	"

@@ -29,6 +29,11 @@ window/stretch/scale_mode="integer"
 
 project/assembly_name="BastionCraft"
 
+[gui]
+
+theme/custom="uid://4y5h0tkpxlt0"
+theme/custom_font="uid://bp3q1wmfbru50"
+
 [input]
 
 move_left={
