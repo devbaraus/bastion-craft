@@ -1,17 +1,20 @@
 ﻿using BastionCraft.scripts;
-using Godot;
 
 namespace BastionCraft.systems;
 
-public partial class BuildManager: Node
+public partial class BuildManager : Node
 {
-	private static readonly StringName ToggleBuild = "toggle_build";
+	private BuildingData _selected;
+
 
 	[Export] private GridManager _gridManager;
 	[Export] private Node2D _entities;
-	[Export] private BuildingData _selected;
 	[Export] private CellHighlight _cellHighlight;
 	[Export] private BuildPreview _preview;
+	[Export] private BuildingData[] _buildings = [];
+
+	public IReadOnlyList<BuildingData> Buildings => _buildings;
+
 
 	private bool _isBuilding;
 
@@ -29,32 +32,33 @@ public partial class BuildManager: Node
 		}
 	}
 
-	public override void _UnhandledInput(InputEvent @event)
+	public void StartPlacing(BuildingData selected)
 	{
-		if (@event.IsActionPressed(ToggleBuild))
-		{
-			IsBuilding = !IsBuilding && _selected != null;
-		}
+		_selected = selected;
+		IsBuilding = true;
 	}
 
-	public bool CanAfford(StorageContainer storage) => storage.HasItems(_selected.Cost);
+	public void CancelPlacing() => IsBuilding = false;
 
 
-	public void UpdatePreview(Vector2I anchor, Vector2I blockedCell, StorageContainer storage)
+	public bool CanAfford(StorageComponent storage) => storage.HasItems(_selected.Cost);
+
+
+	public void UpdatePreview(Vector2I anchor, Vector2I blockedCell, StorageComponent storage)
 	{
-		var area = GetFootprint(anchor);
+		var area = GetFootprint(_selected.Size, anchor);
 		var canPlace = CanPlace(area, blockedCell);
 		var canAfford = CanAfford(storage);
 		var color = !canPlace ? Colors.Red : !canAfford ? Colors.Orange : Colors.LimeGreen;
 
 		_cellHighlight.ShowArea(_gridManager.CellToWorld(area.Position), area.Size, color);
-		_preview.ShowBuilding(_selected, _gridManager.GetAreaBottomCenter(area), canPlace && canAfford);
+		_preview.ShowBuilding(_selected, _gridManager.GetAreaBottomCenter(area),
+			canPlace && canAfford);
 	}
 
 	// A célula mirada é o meio da base; o prédio cresce para cima e para os lados.
-	public Rect2I GetFootprint(Vector2I anchor)
+	public static Rect2I GetFootprint(Vector2I size, Vector2I anchor)
 	{
-		var size = _selected.Size;
 		return new Rect2I(anchor - new Vector2I(size.X / 2, size.Y - 1), size);
 	}
 
@@ -62,23 +66,33 @@ public partial class BuildManager: Node
 	public bool CanPlace(Rect2I area, Vector2I blockedCell) =>
 		!area.HasPoint(blockedCell) && _gridManager.IsAreaFree(area);
 
-	public bool TryPlace(Vector2I anchor, Vector2I blockedCell, StorageContainer storage)
+	public bool TryPlace(Vector2I anchor, Vector2I blockedCell, StorageComponent storage)
 	{
-		var area = GetFootprint(anchor);
+		var area = GetFootprint(_selected.Size, anchor);
 
 		if (!CanPlace(area, blockedCell) || !storage.TryRemoveAll(_selected.Cost))
 		{
 			return false;
 		}
 
-		var building = _selected.Scene.Instantiate<Building>();
-		building.Initialize(_selected, area, _gridManager);
-		_gridManager.TryOccupyArea(area, building);
-		building.Position = _entities.ToLocal(_gridManager.GetAreaBottomCenter(area));
-		_entities.AddChild(building);
-		building.OnBuilt();
+		var building = Place(_selected, area);
+		building?.OnBuilt();
 		IsBuilding = false;
 		return true;
 	}
 
+	public Building? Place(BuildingData data, Rect2I area)
+	{
+		if (!_gridManager.IsAreaFree(area))
+		{
+			return null;
+		}
+
+		var building = data.Scene.Instantiate<Building>();
+		building.Initialize(data, area, _gridManager);
+		_gridManager.TryOccupyArea(area, building);
+		building.Position = _entities.ToLocal(_gridManager.GetAreaBottomCenter(area));
+		_entities.AddChild(building);
+		return building;
+	}
 }

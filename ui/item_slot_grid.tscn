@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://c6boe4q17e2ls"]
 
-[ext_resource type="Texture2D" uid="uid://bsrguowssej2g" path="res://assets/sprites/dungeon-gathering-ui/Menu system.png" id="1_lxngi"]
-[ext_resource type="Script" uid="uid://bje7b66n075ic" path="res://ui/ItemSlot.cs" id="1_m0q4r"]
-[ext_resource type="Texture2D" uid="uid://gl4g45l6ls5h" path="res://assets/sprites/pixel-plains-anims/TOOLS SPRITES/Tools v2.png" id="3_gpwhp"]
+[ext_resource type="Texture2D" uid="uid://bsrguowssej2g" path="res://assets/sprites/dungeon-gathering-ui/Menu system.png" id="1_8etdj"]
+[ext_resource type="Script" uid="uid://bje7b66n075ic" path="res://ui/ItemSlot.cs" id="2_24fvh"]
+[ext_resource type="Texture2D" uid="uid://gl4g45l6ls5h" path="res://assets/sprites/pixel-plains-anims/TOOLS SPRITES/Tools v2.png" id="3_hi0bv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lxngi"]
-atlas = ExtResource("1_lxngi")
+atlas = ExtResource("1_8etdj")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_60vd7"]
-atlas = ExtResource("3_gpwhp")
+atlas = ExtResource("3_hi0bv")
 region = Rect2(32, 0, 32, 32)
 
-[node name="ItemSlot" type="NinePatchRect" unique_id=2033562039 node_paths=PackedStringArray("_icon", "_count")]
+[node name="ItemSlotGrid" type="NinePatchRect" unique_id=2033562039 node_paths=PackedStringArray("_icon", "_count")]
 custom_minimum_size = Vector2(22, 22)
 texture = SubResource("AtlasTexture_lxngi")
 region_rect = Rect2(560, 240, 32, 32)
@@ -19,7 +19,7 @@ patch_margin_left = 3
 patch_margin_top = 3
 patch_margin_right = 3
 patch_margin_bottom = 3
-script = ExtResource("1_m0q4r")
+script = ExtResource("2_24fvh")
 _icon = NodePath("Icon")
 _count = NodePath("Count")
 

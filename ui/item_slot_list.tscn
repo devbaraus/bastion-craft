@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://mlbpjofaw6oa"]
+
+[ext_resource type="Script" uid="uid://bje7b66n075ic" path="res://ui/ItemSlot.cs" id="1_8w2k4"]
+[ext_resource type="Texture2D" uid="uid://gl4g45l6ls5h" path="res://assets/sprites/pixel-plains-anims/TOOLS SPRITES/Tools v2.png" id="2_ehhe6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3o6cl"]
+atlas = ExtResource("2_ehhe6")
+region = Rect2(41, 9, 14, 14)
+
+[node name="ItemSlotList" type="HBoxContainer" unique_id=1241564405 node_paths=PackedStringArray("_icon", "_count")]
+offset_right = 45.0
+offset_bottom = 16.0
+size_flags_horizontal = 0
+theme_override_constants/separation = 2
+script = ExtResource("1_8w2k4")
+_icon = NodePath("Icon")
+_count = NodePath("Count")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1183814985]
+custom_minimum_size = Vector2(8, 8)
+custom_maximum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = SubResource("AtlasTexture_3o6cl")
+expand_mode = 2
+stretch_mode = 3
+
+[node name="Count" type="Label" parent="." unique_id=861212829]
+layout_mode = 2
+text = "99"
+horizontal_alignment = 2
+vertical_alignment = 2

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://dc1bckr3ypudo"]
+
+[ext_resource type="Script" uid="uid://dyxwv4tiukcwj" path="res://scripts/ItemResource.cs" id="1_5qnko"]
+[ext_resource type="PackedScene" uid="uid://dojyn5xck0sxj" path="res://entities/bastion.tscn" id="2_dqtul"]
+[ext_resource type="Script" uid="uid://c5c5a4b84x5q3" path="res://scripts/BuildingData.cs" id="2_obufo"]
+[ext_resource type="Texture2D" uid="uid://clctdejs4my8t" path="res://assets/sprites/pixel-plains-base/Fountain anim.png" id="2_x4umr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixlw8"]
+atlas = ExtResource("2_x4umr")
+region = Rect2(0, 0, 48, 64)
+
+[resource]
+script = ExtResource("2_obufo")
+Id = "bastion"
+DisplayName = "Bastion"
+Scene = ExtResource("2_dqtul")
+Size = Vector2i(4, 4)
+Icon = SubResource("AtlasTexture_ixlw8")

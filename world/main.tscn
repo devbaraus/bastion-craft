@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://6iwqb71ru8ro"]
 
+[ext_resource type="Script" uid="uid://ciquisq2o781f" path="res://systems/GameManager.cs" id="1_6lvsd"]
 [ext_resource type="Script" uid="uid://hlcfb6ecibby" path="res://scripts/CellHighlight.cs" id="1_cmo1i"]
 [ext_resource type="Script" uid="uid://cnu2oxrri0luk" path="res://systems/ProgressManager.cs" id="1_e63cu"]
 [ext_resource type="Texture2D" uid="uid://th1rfkokgp2f" path="res://assets/sprites/pixel-plains-base/Basic Tiles 1.png" id="1_gjxf3"]
 [ext_resource type="Script" uid="uid://b65f4mdqtljqf" path="res://systems/BuildManager.cs" id="1_h1iki"]
 [ext_resource type="Script" uid="uid://bq153uxvbqcky" path="res://systems/GridManager.cs" id="1_hyim0"]
+[ext_resource type="Script" uid="uid://ckrsar7xl2rvg" path="res://systems/DayNightCycle.cs" id="1_n7uhj"]
 [ext_resource type="Resource" uid="uid://da8kkaqwjavyt" path="res://resources/buildings/villager_house.tres" id="2_nikgi"]
 [ext_resource type="PackedScene" uid="uid://xc2tw8ttadyd" path="res://entities/player.tscn" id="3_4f7fj"]
 [ext_resource type="Script" uid="uid://dssxsuusvdl4" path="res://systems/FarmManager.cs" id="3_04q08"]
@@ -17,9 +19,20 @@
 [ext_resource type="Script" uid="uid://coaenaqygghtw" path="res://scripts/BuildPreview.cs" id="12_nikgi"]
 [ext_resource type="Script" uid="uid://bf4v6mug23kku" path="res://ui/Hud.cs" id="12_vid1e"]
 [ext_resource type="Texture2D" uid="uid://gl4g45l6ls5h" path="res://assets/sprites/pixel-plains-anims/TOOLS SPRITES/Tools v2.png" id="13_8q2wj"]
-[ext_resource type="PackedScene" uid="uid://c6boe4q17e2ls" path="res://ui/item_slot.tscn" id="13_tp5tb"]
+[ext_resource type="PackedScene" uid="uid://c6boe4q17e2ls" path="res://ui/item_slot_grid.tscn" id="13_tp5tb"]
 [ext_resource type="Texture2D" uid="uid://bjp0xf8ghfi4a" path="res://assets/sprites/pixel-plains-crops/Carrot set.png" id="14_60vd7"]
+[ext_resource type="Resource" uid="uid://dc1bckr3ypudo" path="res://resources/buildings/bastion.tres" id="17_f21cl"]
 [ext_resource type="Texture2D" uid="uid://bsrguowssej2g" path="res://assets/sprites/dungeon-gathering-ui/Menu system.png" id="17_s8tpt"]
+[ext_resource type="Script" uid="uid://0gipa7um8quf" path="res://ui/BuildMenu.cs" id="20_nikgi"]
+[ext_resource type="PackedScene" uid="uid://byeh3bqkpcok2" path="res://ui/building_button.tscn" id="21_d6btn"]
+[ext_resource type="PackedScene" uid="uid://curnj53x3efe5" path="res://entities/cow.tscn" id="23_gk3u8"]
+[ext_resource type="PackedScene" uid="uid://bayhiu03tqgg5" path="res://entities/chicken.tscn" id="23_sgblq"]
+[ext_resource type="Script" uid="uid://djpqhiwpj6max" path="res://ui/DayClock.cs" id="25_8l5dh"]
+[ext_resource type="Script" uid="uid://cnchhn2umc5p4" path="res://ui/GameOverScreen.cs" id="28_7udvg"]
+
+[sub_resource type="Gradient" id="Gradient_n7uhj"]
+offsets = PackedFloat32Array(0, 0.1, 0.65, 0.75, 0.82, 0.95, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.8509804, 0.7019608, 1, 1, 1, 1, 1, 1, 0.61960787, 0.4509804, 1, 0.22745098, 0.24705882, 0.47843137, 1, 0.22745098, 0.24705882, 0.47843137, 1, 1, 0.8509804, 0.7019608, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_8ektv"]
 noise_type = 4
@@ -664,12 +677,20 @@ region = Rect2(352, 480, 55, 10)
 script = ExtResource("1_h1iki")
 _gridManager = NodePath("../GridManager")
 _entities = NodePath("../Entities")
-_selected = ExtResource("2_nikgi")
 _cellHighlight = NodePath("../CellHighlight")
 _preview = NodePath("../BuildPreview")
+_buildings = [ExtResource("2_nikgi")]
 
 [node name="ProgressManager" type="Node" parent="." unique_id=1699044762]
 script = ExtResource("1_e63cu")
+
+[node name="DayNightCycle" type="Node" parent="." unique_id=1433049458 node_paths=PackedStringArray("_canvasModulate")]
+script = ExtResource("1_n7uhj")
+_canvasModulate = NodePath("CanvasModulate")
+_skyColors = SubResource("Gradient_n7uhj")
+_cycleLength = 15.0
+
+[node name="CanvasModulate" type="CanvasModulate" parent="DayNightCycle" unique_id=436382366]
 
 [node name="GridManager" type="Node2D" parent="." unique_id=1365269249 node_paths=PackedStringArray("_groundLayer")]
 script = ExtResource("1_hyim0")
@@ -700,6 +721,7 @@ script = ExtResource("1_cmo1i")
 y_sort_enabled = true
 
 [node name="Player" parent="Entities" unique_id=1937458735 node_paths=PackedStringArray("_progressManager", "_buildManager", "_gridManager", "_cellHighlight", "_farmManager") instance=ExtResource("3_4f7fj")]
+position = Vector2(-76, 40)
 _progressManager = NodePath("../../ProgressManager")
 _buildManager = NodePath("../../BuildManager")
 _gridManager = NodePath("../../GridManager")
@@ -707,8 +729,21 @@ _cellHighlight = NodePath("../../CellHighlight")
 _farmManager = NodePath("../../FarmManager")
 _selectedCrop = ExtResource("7_qnd6n")
 
+[node name="Chicken" parent="Entities" unique_id=1091105422 instance=ExtResource("23_sgblq")]
+position = Vector2(49, 10)
+
+[node name="Cow" parent="Entities" unique_id=738580116 instance=ExtResource("23_gk3u8")]
+position = Vector2(79, 8)
+
 [node name="BuildPreview" type="Node2D" parent="." unique_id=460236435]
 script = ExtResource("12_nikgi")
+
+[node name="GameManager" type="Node" parent="." unique_id=1923600288 node_paths=PackedStringArray("_buildManager", "_dayNightCycle")]
+script = ExtResource("1_6lvsd")
+_buildManager = NodePath("../BuildManager")
+_dayNightCycle = NodePath("../DayNightCycle")
+_bastionData = ExtResource("17_f21cl")
+_debugDamage = 25
 
 [node name="HarvestableSpawner" type="Node2D" parent="." unique_id=1590215087 node_paths=PackedStringArray("_gridManager", "_entities")]
 script = ExtResource("5_gu74f")
@@ -810,3 +845,120 @@ offset_right = 44.0
 offset_bottom = 6.0
 grow_vertical = 2
 text = "99	"
+
+[node name="BuildMenu" type="PanelContainer" parent="HUD/Hud" unique_id=742858797 node_paths=PackedStringArray("_buildManager", "_player", "_list")]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("20_nikgi")
+_buildManager = NodePath("../../../BuildManager")
+_player = NodePath("../../../Entities/Player")
+_buttonScene = ExtResource("21_d6btn")
+_list = NodePath("List")
+
+[node name="List" type="VBoxContainer" parent="HUD/Hud/BuildMenu" unique_id=1119121633]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DayClock" type="HBoxContainer" parent="HUD/Hud" unique_id=1110245586 node_paths=PackedStringArray("_cycle", "_dayLabel", "_timeLabel", "_phaseIcon", "_banner")]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 3
+script = ExtResource("25_8l5dh")
+_cycle = NodePath("../../../DayNightCycle")
+_dayLabel = NodePath("VBoxContainer/DayLabel")
+_timeLabel = NodePath("VBoxContainer/TimeLabel")
+_phaseIcon = NodePath("PhaseIcon")
+_banner = NodePath("../TimeBanner")
+
+[node name="PhaseIcon" type="TextureRect" parent="HUD/Hud/DayClock" unique_id=458831543]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Hud/DayClock" unique_id=114722962]
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="HUD/Hud/DayClock/VBoxContainer" unique_id=1356528735]
+layout_mode = 2
+text = "Dia 1"
+
+[node name="TimeLabel" type="Label" parent="HUD/Hud/DayClock/VBoxContainer" unique_id=1029029922]
+layout_mode = 2
+text = "06:00"
+
+[node name="TimeBanner" type="Label" parent="HUD/Hud" unique_id=1634573479]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 12.0
+
+[node name="GameOverScreen" type="Control" parent="HUD/Hud" unique_id=1460135079 node_paths=PackedStringArray("_gameManager", "_messageLabel", "_restartButton", "_exitButton")]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("28_7udvg")
+_gameManager = NodePath("../../../GameManager")
+_messageLabel = NodePath("CenterContainer/VBoxContainer/MessageLabel")
+_restartButton = NodePath("CenterContainer/VBoxContainer/HBoxContainer/RestartButton")
+_exitButton = NodePath("CenterContainer/VBoxContainer/HBoxContainer/ExitButton")
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Hud/GameOverScreen" unique_id=2017922381]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.3764706)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/Hud/GameOverScreen" unique_id=930331312]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/Hud/GameOverScreen/CenterContainer" unique_id=870072511]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Hud/GameOverScreen/CenterContainer/VBoxContainer" unique_id=1498800879]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "O BASTION CAIU"
+horizontal_alignment = 1
+
+[node name="MessageLabel" type="Label" parent="HUD/Hud/GameOverScreen/CenterContainer/VBoxContainer" unique_id=1653178812]
+layout_mode = 2
+text = "O bastion caiu dia 15"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/Hud/GameOverScreen/CenterContainer/VBoxContainer" unique_id=1517491463]
+layout_mode = 2
+
+[node name="RestartButton" type="Button" parent="HUD/Hud/GameOverScreen/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1640812214]
+layout_mode = 2
+text = "Restart"
+
+[node name="ExitButton" type="Button" parent="HUD/Hud/GameOverScreen/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1331213356]
+layout_mode = 2
+text = "Exit"

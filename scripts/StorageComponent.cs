@@ -4,11 +4,11 @@ using System.Linq;
 
 namespace BastionCraft.scripts;
 
-public class StorageContainer
+public class StorageComponent
 {
 	private readonly Dictionary<ItemResource, int> _items = new();
 
-	public StorageContainer(int capacity)
+	public StorageComponent(int capacity)
 	{
 		Capacity = capacity;
 	}

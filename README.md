@@ -32,12 +32,17 @@ Você controla um personagem em um mundo visto de cima. Começa fazendo tudo à 
 
 - [x] Mapa gerado com noise e grid
 - [x] Personagem com movimento, animação e câmera
-- [ ] Seleção de alvo e golpes em árvores e pedras (em andamento)
-- [ ] Ferramentas: cavar, plantar e colher
-- [ ] Itens e inventário
-- [ ] Construção no grid, com custo
-- [ ] Defesa: Bastion, ciclo dia/noite, um inimigo e uma torre
-- [ ] Moradores: um trabalhador, uma serraria e um depósito
+- [x] Seleção de alvo e golpes em árvores e pedras
+- [x] Ferramentas: cavar, plantar e colher
+- [x] Itens, mochila, XP e upgrades
+- [x] Construção no grid, com custo e menu de prédios
+- [x] Casa de moradores, que cria um morador ao ser construída
+- [ ] Defesa (em andamento)
+  - [x] Ciclo dia/noite, com relógio no HUD
+  - [x] Bastion com vida, barra de vida e tela de fim de jogo
+  - [ ] Um inimigo que ataca o Bastion à noite
+  - [ ] Uma torre
+- [ ] Moradores: profissões (fazendeiro, lenhador, mineiro), uma serraria e um depósito
 - [ ] Compra de lotes e perigos no mapa
 - [ ] Save, menus, balanceamento e mais conteúdo
 
@@ -56,24 +61,33 @@ Você precisa do Godot **na edição .NET** e do SDK do .NET. As versões estão
 | Ação | Teclado | Controle |
 |---|---|---|
 | Andar | `WASD` ou setas | Analógico esquerdo ou direcional |
-| Usar | `E` | Botão inferior (A / ✕) |
+| Usar | `E` ou clique esquerdo | Botão inferior (A / ✕) |
+| Menu de prédios | `B` | Botão superior (Y / △) |
+| Cancelar | `Esc` | Botão direito (B / ○) |
+| Dano no Bastion (só em debug) | `K` | — |
 
 ## Estrutura
 
 | Pasta | Conteúdo |
 |---|---|
 | `assets/` | Sprites, áudio e fontes |
-| `entities/` | Cenas do personagem, árvores e outros objetos |
-| `scripts/` | Scripts das entidades |
-| `systems/` | Grid, geração do mapa e outros sistemas |
-| `world/` | Cena principal |
-| `ui/`, `data/`, `resources/`, `autoload/`, `addons/` | Reservadas, ainda vazias |
+| `entities/` | Cenas de personagem, morador, animais, árvores, pedras, plantas e prédios |
+| `scripts/` | Scripts das entidades, componentes (`HealthComponent`, `StorageComponent`), resources de dados e `Events.cs`, com os delegates de eventos |
+| `systems/` | Grid, geração do mapa, construção, fazenda, progresso, ciclo dia/noite e `GameManager` |
+| `resources/` | Dados de prédios, itens, plantas, tilesets e o tema da UI |
+| `ui/` | HUD, menu de prédios, relógio, barra de vida e tela de fim de jogo |
+| `world/` | Cena principal (`main.tscn`) |
+| `.claude/` | Skill de tutor e memória do projeto para agentes |
+| `data/`, `autoload/`, `addons/` | Reservadas, ainda vazias |
+
+A arquitetura e as convenções de código estão em [AGENTS.md](AGENTS.md).
 
 ## Créditos e licenças dos assets
 
 - **SnowHex (Jose Javier):** Pixel Plains, Dungeon Gathering e Harvest Summer. [snowhex.itch.io](https://snowhex.itch.io)
 - **Kenney:** Cursor Pack, CC0. [kenney.nl](https://www.kenney.nl)
 - **CraftPix:** arbustos e árvores top-down, conforme a [licença da CraftPix](https://craftpix.net/file-licenses/)
+- **Próprios do projeto:** os sprites em `assets/sprites/characters`, `buildings`, `animals` e `crops`, desenhados para o BastionCraft
 - **A confirmar:** origem e licença de `tiny-rpg-characters` e `top-down-crystals`
 
 As licenças dos pacotes da SnowHex proíbem redistribuir os assets, mesmo modificados. **Não publique este repositório com a pasta `assets/` incluída** sem antes verificar a licença de cada pacote.

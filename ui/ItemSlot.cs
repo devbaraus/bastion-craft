@@ -2,7 +2,7 @@
 
 namespace BastionCraft.ui;
 
-public partial class ItemSlot: NinePatchRect
+public partial class ItemSlot: Control
 {
 	[Export] private TextureRect _icon;
 	[Export] private Label _count;

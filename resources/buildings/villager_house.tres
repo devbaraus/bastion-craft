@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://s1fpsora7b6d" path="res://entities/villager_house.tscn" id="1_xnem1"]
 [ext_resource type="Script" uid="uid://c5c5a4b84x5q3" path="res://scripts/BuildingData.cs" id="2_8ns2r"]
 [ext_resource type="Resource" uid="uid://m312gef15266" path="res://resources/items/rock.tres" id="2_u88i3"]
+[ext_resource type="Resource" uid="uid://bl6ly4db2phv8" path="res://resources/items/wood.tres" id="3_u88i3"]
+[ext_resource type="Texture2D" uid="uid://ctxpexyugdxk0" path="res://assets/sprites/pixel-plans-interiors/Exterior house 1.png" id="4_ddeti"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tf64"]
+atlas = ExtResource("4_ddeti")
+region = Rect2(0, 230, 96, 106)
 
 [resource]
 script = ExtResource("2_8ns2r")
@@ -11,6 +17,8 @@ Id = "villager_house"
 DisplayName = "Villager House"
 Scene = ExtResource("1_xnem1")
 Size = Vector2i(6, 4)
+Icon = SubResource("AtlasTexture_0tf64")
 Cost = Dictionary[ExtResource("1_86jqr"), int]({
-ExtResource("2_u88i3"): 20
+ExtResource("2_u88i3"): 5,
+ExtResource("3_u88i3"): 20
 })

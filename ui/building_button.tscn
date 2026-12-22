@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://byeh3bqkpcok2"]
+
+[ext_resource type="Script" uid="uid://sbr07lw7kogp" path="res://ui/BuildingButton.cs" id="1_uhcvr"]
+[ext_resource type="PackedScene" uid="uid://mlbpjofaw6oa" path="res://ui/item_slot_list.tscn" id="2_cwxj2"]
+
+[node name="BuildingButton" type="Button" unique_id=281690517 node_paths=PackedStringArray("_icon", "_name", "_costList")]
+custom_minimum_size = Vector2(140, 40)
+offset_right = 140.0
+offset_bottom = 40.0
+script = ExtResource("1_uhcvr")
+_icon = NodePath("MarginContainer/HBoxContainer/Icon")
+_name = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Name")
+_costList = NodePath("MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer")
+_slotScene = ExtResource("2_cwxj2")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1561238978]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1253715077]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="MarginContainer/HBoxContainer" unique_id=1218745718]
+custom_minimum_size = Vector2(32, 32)
+custom_maximum_size = Vector2(32, 32)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 2
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/HBoxContainer" unique_id=370249515]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=1261542663]
+layout_mode = 2
+text = "Villager House"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/HBoxContainer/VBoxContainer" unique_id=664464096]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2

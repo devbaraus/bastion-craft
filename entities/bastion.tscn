@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dojyn5xck0sxj"]
+
+[ext_resource type="Script" uid="uid://kgjiuk63a1gh" path="res://scripts/Bastion.cs" id="1_chdcp"]
+[ext_resource type="Script" uid="uid://dwg50vapbm4om" path="res://scripts/HealthComponent.cs" id="2_6ycer"]
+[ext_resource type="Texture2D" uid="uid://clctdejs4my8t" path="res://assets/sprites/pixel-plains-base/Fountain anim.png" id="2_ixlw8"]
+[ext_resource type="Script" uid="uid://cmb34bv3imgj3" path="res://ui/HealthBar.cs" id="3_v0y05"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ixlw8"]
+atlas = ExtResource("2_ixlw8")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmwrd"]
+size = Vector2(46, 44)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ixlw8"]
+bg_color = Color(0.060530342, 0.060530365, 0.060530297, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qymij"]
+bg_color = Color(1, 0, 0, 1)
+
+[node name="Bastion" type="StaticBody2D" unique_id=1090597832 node_paths=PackedStringArray("Health", "Sprite")]
+script = ExtResource("1_chdcp")
+Health = NodePath("Health")
+Sprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=616952005]
+position = Vector2(0, -8)
+texture = SubResource("AtlasTexture_ixlw8")
+region_enabled = true
+region_rect = Rect2(0, 0, 48, 64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709010274]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_cmwrd")
+
+[node name="Health" type="Node" parent="." unique_id=517507498]
+script = ExtResource("2_6ycer")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=62670257 node_paths=PackedStringArray("_health")]
+custom_minimum_size = Vector2(40, 4)
+offset_left = -24.0
+offset_top = -44.0
+offset_right = 24.0
+offset_bottom = -36.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 8
+theme_override_styles/background = SubResource("StyleBoxFlat_ixlw8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qymij")
+script = ExtResource("3_v0y05")
+_health = NodePath("../Health")

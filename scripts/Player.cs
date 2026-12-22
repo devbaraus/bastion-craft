@@ -40,13 +40,13 @@ public partial class Player : CharacterBody2D
 	private Vector2I _targetCell;
 	private Harvestable _targetHarvestable;
 
-	public StorageContainer Backpack { get; private set; }
+	public StorageComponent Backpack { get; private set; }
 	[Export] public int BackpackCapacity = 50;
 
 
 	public override void _Ready()
 	{
-		Backpack = new StorageContainer(BackpackCapacity);
+		Backpack = new StorageComponent(BackpackCapacity);
 
 		_toolSprite2D.Visible = false;
 		_toolSprite2D.FrameChanged += OnToolFrameChanged;
