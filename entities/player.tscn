@@ -453,6 +453,7 @@ position = Vector2(0, -3)
 shape = SubResource("RectangleShape2D_2gpuf")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=103410914]
+zoom = Vector2(0.53, 0.53)
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1003146100]
 position = Vector2(0, -3)

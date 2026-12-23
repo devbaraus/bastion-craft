@@ -5,3 +5,4 @@ Memória do projeto para agentes. Cada arquivo guarda um fato; este índice tem 
 - [Eventos com delegate próprio](csharp-event-delegates.md) — nada de Action em eventos C#; declarar XxxEventHandler
 - [O usuário digita o código](user-types-code.md) — entregar scripts completos na resposta; reler os arquivos reais antes do próximo passo
 - [Estado do roteiro](roadmap-status.md) — o que está feito, o que falta testar e a próxima etapa
+- [Etapa concluída sem pedido de correção](step-completion-rule.md) — seguir para a próxima etapa sem pedir confirmação de teste

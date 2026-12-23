@@ -17,9 +17,10 @@ bg_color = Color(0.060530342, 0.060530365, 0.060530297, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qymij"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Bastion" type="StaticBody2D" unique_id=1090597832 node_paths=PackedStringArray("Health", "Sprite")]
+[node name="Bastion" type="StaticBody2D" unique_id=1090597832 node_paths=PackedStringArray("Health", "_sprite", "Sprite")]
 script = ExtResource("1_chdcp")
 Health = NodePath("Health")
+_sprite = NodePath("Sprite2D")
 Sprite = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=616952005]

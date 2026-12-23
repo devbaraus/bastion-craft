@@ -23,6 +23,8 @@
 [ext_resource type="Texture2D" uid="uid://bjp0xf8ghfi4a" path="res://assets/sprites/pixel-plains-crops/Carrot set.png" id="14_60vd7"]
 [ext_resource type="Resource" uid="uid://dc1bckr3ypudo" path="res://resources/buildings/bastion.tres" id="17_f21cl"]
 [ext_resource type="Texture2D" uid="uid://bsrguowssej2g" path="res://assets/sprites/dungeon-gathering-ui/Menu system.png" id="17_s8tpt"]
+[ext_resource type="Script" uid="uid://g1u6wvmw0clf" path="res://systems/EnemySpawner.cs" id="18_w6b5a"]
+[ext_resource type="PackedScene" uid="uid://cwe0dbtpdvyh" path="res://entities/enemy.tscn" id="19_dxnsj"]
 [ext_resource type="Script" uid="uid://0gipa7um8quf" path="res://ui/BuildMenu.cs" id="20_nikgi"]
 [ext_resource type="PackedScene" uid="uid://byeh3bqkpcok2" path="res://ui/building_button.tscn" id="21_d6btn"]
 [ext_resource type="PackedScene" uid="uid://curnj53x3efe5" path="res://entities/cow.tscn" id="23_gk3u8"]
@@ -743,7 +745,14 @@ script = ExtResource("1_6lvsd")
 _buildManager = NodePath("../BuildManager")
 _dayNightCycle = NodePath("../DayNightCycle")
 _bastionData = ExtResource("17_f21cl")
-_debugDamage = 25
+
+[node name="EnemySpawner" type="Node" parent="." unique_id=252753788 node_paths=PackedStringArray("_cycle", "_gridManager", "_gameManager", "_entities")]
+script = ExtResource("18_w6b5a")
+_cycle = NodePath("../DayNightCycle")
+_gridManager = NodePath("../GridManager")
+_gameManager = NodePath("../GameManager")
+_entities = NodePath("../Entities")
+_enemyScene = ExtResource("19_dxnsj")
 
 [node name="HarvestableSpawner" type="Node2D" parent="." unique_id=1590215087 node_paths=PackedStringArray("_gridManager", "_entities")]
 script = ExtResource("5_gu74f")
@@ -805,12 +814,15 @@ theme_override_constants/separation = 2
 
 [node name="CapacityLabel" type="Label" parent="HUD/Hud" unique_id=2057591674]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
 offset_bottom = 12.0
-grow_horizontal = 0
+grow_horizontal = 2
+text = "0/0"
+horizontal_alignment = 1
 
 [node name="ExperienceBar" type="TextureProgressBar" parent="HUD/Hud" unique_id=2003768986]
 layout_mode = 1
@@ -848,6 +860,7 @@ text = "99	"
 
 [node name="BuildMenu" type="PanelContainer" parent="HUD/Hud" unique_id=742858797 node_paths=PackedStringArray("_buildManager", "_player", "_list")]
 process_mode = 3
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -885,7 +898,7 @@ _cycle = NodePath("../../../DayNightCycle")
 _dayLabel = NodePath("VBoxContainer/DayLabel")
 _timeLabel = NodePath("VBoxContainer/TimeLabel")
 _phaseIcon = NodePath("PhaseIcon")
-_banner = NodePath("../TimeBanner")
+_banner = NodePath("../CenterContainer/TimeBanner")
 
 [node name="PhaseIcon" type="TextureRect" parent="HUD/Hud/DayClock" unique_id=458831543]
 custom_minimum_size = Vector2(16, 16)
@@ -903,13 +916,9 @@ text = "Dia 1"
 layout_mode = 2
 text = "06:00"
 
-[node name="TimeBanner" type="Label" parent="HUD/Hud" unique_id=1634573479]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 12.0
-
 [node name="GameOverScreen" type="Control" parent="HUD/Hud" unique_id=1460135079 node_paths=PackedStringArray("_gameManager", "_messageLabel", "_restartButton", "_exitButton")]
 process_mode = 3
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -962,3 +971,18 @@ text = "Restart"
 [node name="ExitButton" type="Button" parent="HUD/Hud/GameOverScreen/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1331213356]
 layout_mode = 2
 text = "Exit"
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/Hud" unique_id=1594854173]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 140.0
+offset_top = 70.0
+offset_right = -140.0
+offset_bottom = -70.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TimeBanner" type="Label" parent="HUD/Hud/CenterContainer" unique_id=1634573479]
+layout_mode = 2
