@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://da8kkaqwjavyt" path="res://resources/buildings/villager_house.tres" id="2_nikgi"]
 [ext_resource type="PackedScene" uid="uid://xc2tw8ttadyd" path="res://entities/player.tscn" id="3_4f7fj"]
 [ext_resource type="Script" uid="uid://dssxsuusvdl4" path="res://systems/FarmManager.cs" id="3_04q08"]
+[ext_resource type="Resource" uid="uid://c0vtbly7n7b67" path="res://resources/buildings/tower.tres" id="3_r8g5k"]
 [ext_resource type="PackedScene" uid="uid://d4j1e282akejf" path="res://entities/tree.tscn" id="4_spvjk"]
 [ext_resource type="PackedScene" uid="uid://loxinc2pklb1" path="res://entities/crop.tscn" id="4_vrojb"]
 [ext_resource type="Script" uid="uid://dxv6dxhwqank8" path="res://systems/HarvestableSpawner.cs" id="5_gu74f"]
@@ -681,7 +682,7 @@ _gridManager = NodePath("../GridManager")
 _entities = NodePath("../Entities")
 _cellHighlight = NodePath("../CellHighlight")
 _preview = NodePath("../BuildPreview")
-_buildings = [ExtResource("2_nikgi")]
+_buildings = [ExtResource("2_nikgi"), ExtResource("3_r8g5k")]
 
 [node name="ProgressManager" type="Node" parent="." unique_id=1699044762]
 script = ExtResource("1_e63cu")
@@ -690,7 +691,7 @@ script = ExtResource("1_e63cu")
 script = ExtResource("1_n7uhj")
 _canvasModulate = NodePath("CanvasModulate")
 _skyColors = SubResource("Gradient_n7uhj")
-_cycleLength = 15.0
+_cycleLength = 120.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="DayNightCycle" unique_id=436382366]
 

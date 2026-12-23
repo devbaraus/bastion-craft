@@ -12,8 +12,9 @@ Estado em 2026-12-23:
 - Feito, ainda sem commit: ciclo dia/noite (`DayNightCycle`, `DayClock`, `TimeBanner`).
 - Bastion, etapa 1, feita e testada (sem commit): `HealthComponent`, `Bastion`, `HealthBar`, `GameManager` (âncora (0,-2), tecla `K` de dano em debug), `GameOverScreen` (botões Reiniciar e Sair) e `BuildManager.Place()`.
 - A cena `entities/bastion.tscn` ainda usa uma textura provisória (`Fountain anim.png`). O spritesheet animado `bastion_sheet.png` (4 quadros de 64x64, 150 ms) foi gerado em 2026-12-22, mas não está mais em `assets/sprites/buildings`.
-- Próximo: Bastion, etapa 2. Um inimigo nasce na borda do mapa em `NightStarted`, anda até `GameManager.Bastion` e chama `Health.Damage`. Depois, remover a tecla `K`.
-- Depois: uma torre; em seguida, moradores com profissões (sprites de fazendeiro, lenhador e mineiro, e as tendas, já existem).
+- Bastion, etapa 2, feita (sem commit): `Enemy` (layer 5 `enemy`, anda reto até o Bastion, dano por `Timer`, grupo `enemies`), `EnemySpawner` (ondas em `NightStarted`, some em `DayStarted`), `HurtboxComponent` (Area2D na layer 6 `hurtbox`). Tecla `K` removida.
+- Em andamento (entregue em 2026-12-23): torre. `Tower : Building` com Area2D de alcance (mask 5), `Timer` de disparo e `Projectile` (hitbox Area2D, mask 6) teleguiado que chama `HurtboxComponent.TakeHit`.
+- Depois: moradores com profissões (sprites de fazendeiro, lenhador e mineiro, e as tendas, já existem).
 
 **Why:** evita reexplicar o progresso a cada sessão.
 

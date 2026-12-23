@@ -7,6 +7,67 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ixlw8"]
 atlas = ExtResource("2_ixlw8")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qymij"]
+atlas = ExtResource("2_ixlw8")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlyye"]
+atlas = ExtResource("2_ixlw8")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghxq8"]
+atlas = ExtResource("2_ixlw8")
+region = Rect2(144, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4fuid"]
+atlas = ExtResource("2_ixlw8")
+region = Rect2(192, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnv4n"]
+atlas = ExtResource("2_ixlw8")
+region = Rect2(240, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13j77"]
+atlas = ExtResource("2_ixlw8")
+region = Rect2(288, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_huhdu"]
+atlas = ExtResource("2_ixlw8")
+region = Rect2(336, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x02o8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ixlw8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qymij")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlyye")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ghxq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4fuid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnv4n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13j77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_huhdu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cmwrd"]
 size = Vector2(46, 44)
@@ -17,17 +78,14 @@ bg_color = Color(0.060530342, 0.060530365, 0.060530297, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qymij"]
 bg_color = Color(1, 0, 0, 1)
 
-[node name="Bastion" type="StaticBody2D" unique_id=1090597832 node_paths=PackedStringArray("Health", "_sprite", "Sprite")]
+[node name="Bastion" type="StaticBody2D" unique_id=1090597832 node_paths=PackedStringArray("Health", "Sprite")]
 script = ExtResource("1_chdcp")
 Health = NodePath("Health")
-_sprite = NodePath("Sprite2D")
-Sprite = NodePath("Sprite2D")
+Sprite = NodePath("")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=616952005]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=42498136]
 position = Vector2(0, -8)
-texture = SubResource("AtlasTexture_ixlw8")
-region_enabled = true
-region_rect = Rect2(0, 0, 48, 64)
+sprite_frames = SubResource("SpriteFrames_x02o8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=709010274]
 position = Vector2(0, 2)

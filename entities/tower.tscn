@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://ct0emqhel48wq"]
+
+[ext_resource type="Texture2D" uid="uid://bouex628tfngm" path="res://assets/sprites/free-archer-towers-pixel-art-for-tower-defense/2 Idle/4.png" id="1_k1sas"]
+[ext_resource type="Script" uid="uid://vv3n8m5c2kjw" path="res://scripts/Tower.cs" id="1_vedim"]
+[ext_resource type="PackedScene" uid="uid://befhw23swnntc" path="res://entities/projectile.tscn" id="2_vedim"]
+[ext_resource type="Script" uid="uid://dr4qkbc2pqa26" path="res://scripts/FadeWhenBehind.cs" id="4_tl73c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tl73c"]
+atlas = ExtResource("1_k1sas")
+region = Rect2(0, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8heer"]
+atlas = ExtResource("1_k1sas")
+region = Rect2(70, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iop3b"]
+atlas = ExtResource("1_k1sas")
+region = Rect2(140, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mcnqs"]
+atlas = ExtResource("1_k1sas")
+region = Rect2(210, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orw6s"]
+atlas = ExtResource("1_k1sas")
+region = Rect2(280, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpr7d"]
+atlas = ExtResource("1_k1sas")
+region = Rect2(350, 0, 70, 130)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g303c"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tl73c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8heer")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iop3b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mcnqs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orw6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpr7d")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vedim"]
+size = Vector2(41, 31.5)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_k1sas"]
+radius = 128.06248
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8heer"]
+size = Vector2(41, 38)
+
+[node name="Tower" type="StaticBody2D" unique_id=2056987391 node_paths=PackedStringArray("_range", "_fireTimer", "_muzzle", "Sprite")]
+script = ExtResource("1_vedim")
+_range = NodePath("Range")
+_fireTimer = NodePath("FireTimer")
+_muzzle = NodePath("Muzzle")
+_projectileScene = ExtResource("2_vedim")
+Sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1701247613]
+position = Vector2(0, -67)
+sprite_frames = SubResource("SpriteFrames_g303c")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=208744609]
+position = Vector2(0, -25)
+shape = SubResource("RectangleShape2D_vedim")
+
+[node name="FireTimer" type="Timer" parent="." unique_id=140881568]
+autostart = true
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=2003899707]
+position = Vector2(0, -55)
+
+[node name="Range" type="Area2D" parent="." unique_id=159081582]
+position = Vector2(0, -67)
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Range" unique_id=1273921037]
+position = Vector2(0, 39)
+shape = SubResource("CircleShape2D_k1sas")
+
+[node name="Fade" type="Area2D" parent="." unique_id=1025503857 node_paths=PackedStringArray("_target")]
+position = Vector2(0, -49)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_tl73c")
+_target = NodePath("")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fade" unique_id=418934970]
+position = Vector2(-0.5, -11)
+shape = SubResource("RectangleShape2D_8heer")

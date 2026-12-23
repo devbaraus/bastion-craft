@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://befhw23swnntc"]
+
+[ext_resource type="Script" uid="uid://qjclj0sgg1q7" path="res://scripts/Projectile.cs" id="1_46mfb"]
+[ext_resource type="Texture2D" uid="uid://c5qso2583klt4" path="res://assets/sprites/dungeon-gathering-monsters/Arrow.png" id="2_jfshl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_46mfb"]
+size = Vector2(12, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_46mfb"]
+atlas = ExtResource("2_jfshl")
+region = Rect2(2, 5, 12, 5)
+
+[node name="Projectile" type="Area2D" unique_id=402864594]
+z_index = 1
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+script = ExtResource("1_46mfb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=556833207]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_46mfb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1894120293]
+texture = SubResource("AtlasTexture_46mfb")

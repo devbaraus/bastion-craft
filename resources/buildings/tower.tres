@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BuildingData" format=3 uid="uid://c0vtbly7n7b67"]
+
+[ext_resource type="Script" uid="uid://dyxwv4tiukcwj" path="res://scripts/ItemResource.cs" id="1_wmh5s"]
+[ext_resource type="Texture2D" uid="uid://bouex628tfngm" path="res://assets/sprites/free-archer-towers-pixel-art-for-tower-defense/2 Idle/4.png" id="2_11uld"]
+[ext_resource type="PackedScene" uid="uid://ct0emqhel48wq" path="res://entities/tower.tscn" id="2_kqdm8"]
+[ext_resource type="Script" uid="uid://c5c5a4b84x5q3" path="res://scripts/BuildingData.cs" id="2_qnkcc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11uld"]
+atlas = ExtResource("2_11uld")
+region = Rect2(75, 36, 62, 94)
+
+[resource]
+script = ExtResource("2_qnkcc")
+Id = "tower"
+DisplayName = "Tower"
+Scene = ExtResource("2_kqdm8")
+Size = Vector2i(3, 3)
+Icon = SubResource("AtlasTexture_11uld")

@@ -12,7 +12,8 @@ public partial class Building : StaticBody2D
 
 	public Vector2I EntranceCell => new(Area.Position.X + Area.Size.X / 2, Area.End.Y);
 
-	[Export] public Sprite2D Sprite { get; private set; }
+	[Export]
+	public Node2D Sprite { get; private set; }
 
 	public void Initialize(BuildingData data, Rect2I area, GridManager gridManager)
 	{
@@ -22,5 +23,5 @@ public partial class Building : StaticBody2D
 	}
 
 	// Chamado pelo BuildManager só quando o jogador constrói, não ao carregar um save.
-	public virtual void OnBuilt() {}
+	public virtual void OnBuilt() { }
 }
