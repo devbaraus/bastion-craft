@@ -13,22 +13,52 @@ public partial class Player : CharacterBody2D
 
 	private static readonly StringName PrimaryAction = "primary_action";
 
-	[Export] private float _reachDistance = 20f;
+	[Export]
+	private float _reachDistance = 20f;
 	private Vector2 _facing = Vector2.Right;
 
-	[Export] private ProgressManager _progressManager;
-	[Export] private BuildManager _buildManager;
-	[Export] private GridManager _gridManager;
-	[Export] private CellHighlight _cellHighlight;
-	[Export] private FarmManager _farmManager;
-	[Export] private CropData _selectedCrop;
-	[Export] private int _harvestDamage = 1;
-	[Export] private float _speed = 60f;
-	[Export] private AnimatedSprite2D _characterSprite2D;
-	[Export] private AnimatedSprite2D _toolSprite2D;
-	[Export] private RayCast2D _raycast;
-	[Export] private int _impactFrame = 3;
-	[Export] private float _toolAnimationSpeed = 2f;
+	[Export]
+	private ProgressManager _progressManager;
+
+	[Export]
+	private BuildManager _buildManager;
+
+	[Export]
+	private GridManager _gridManager;
+
+	[Export]
+	private CellHighlight _cellHighlight;
+
+	[Export]
+	private FarmManager _farmManager;
+
+	[Export]
+	private CropData _selectedCrop;
+
+	[Export]
+	private int _harvestDamage = 1;
+
+	[Export]
+	private float _speed = 60f;
+
+	[Export]
+	private AnimatedSprite2D _characterSprite2D;
+
+	[Export]
+	private AnimatedSprite2D _toolSprite2D;
+
+	[Export]
+	private RayCast2D _raycast;
+
+	[Export]
+	private int _impactFrame = 3;
+
+	[Export]
+	private float _toolAnimationSpeed = 2f;
+
+	[Export]
+	private int _buildPower = 1;
+	private Building? _targetBuilding;
 
 	public Vector2I CurrentCell => _gridManager.WorldToCell(GlobalPosition);
 
@@ -41,8 +71,9 @@ public partial class Player : CharacterBody2D
 	private Harvestable _targetHarvestable;
 
 	public StorageComponent Backpack { get; private set; }
-	[Export] public int BackpackCapacity = 50;
 
+	[Export]
+	public int BackpackCapacity = 50;
 
 	public override void _Ready()
 	{
@@ -81,6 +112,9 @@ public partial class Player : CharacterBody2D
 			case Tool.Seeds:
 				_farmManager.TryPlant(_targetCell, _selectedCrop);
 				break;
+			case Tool.Hammer when IsInstanceValid(_targetBuilding):
+				_targetBuilding.AddWork(_buildPower);
+				break;
 			case Tool.Scythe:
 				_farmManager.TryHarvest(_targetCell);
 				break;
@@ -109,7 +143,7 @@ public partial class Player : CharacterBody2D
 		_toolSprite2D.Frame = 0;
 	}
 
-	private static string GetToolAnimation(Tool tool) =>
+	private static string? GetToolAnimation(Tool tool) =>
 		tool switch
 		{
 			Tool.Axe => "axe",
@@ -117,6 +151,7 @@ public partial class Player : CharacterBody2D
 			Tool.Hoe => "hoe",
 			Tool.Scythe => "scythe",
 			Tool.Water => "water",
+			Tool.Hammer => "hammer",
 			_ => null,
 		};
 
@@ -137,10 +172,12 @@ public partial class Player : CharacterBody2D
 	private void UpdateTarget()
 	{
 		_raycast.ForceRaycastUpdate();
-		_targetHarvestable = _raycast.GetCollider() as Harvestable;
+		var collider = _raycast.GetCollider();
+		_targetHarvestable = collider as Harvestable;
+		_targetBuilding = collider is Building { IsConstructed: false } site ? site : null;
 
-		var targetPosition = _targetHarvestable?.GlobalPosition ??
-		                     _raycast.GlobalPosition + _facing * TileSize;
+		var targetPosition = _targetHarvestable?.GlobalPosition
+			?? _raycast.GlobalPosition + _facing * TileSize;
 
 		_targetCell = _gridManager.WorldToCell(targetPosition);
 
@@ -150,11 +187,23 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
+		if (_targetBuilding != null)
+		{
+			var area = _targetBuilding.Area;
+			_cellHighlight.ShowArea(
+				_gridManager.CellToWorld(area.Position),
+				area.Size,
+				Colors.White
+			);
+			_cellHighlight.Visible = true;
+			SelectTool(Tool.Hammer);
+			return;
+		}
+
 		_cellHighlight.ShowArea(_gridManager.CellToWorld(_targetCell), Vector2I.One, Colors.White);
 		_cellHighlight.Visible = _gridManager.IsInside(_targetCell);
 		SelectTool(_targetHarvestable?.RequiredTool ?? _farmManager.GetToolFor(_targetCell));
 	}
-
 
 	public override void _PhysicsProcess(double delta)
 	{

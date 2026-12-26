@@ -24,6 +24,11 @@ public partial class Tower : Building
 
 	private void OnFireTimeout()
 	{
+		if (!IsConstructed)
+		{
+			return;
+		}
+
 		var target = FindClosestEnemy();
 
 		if (target == null)

@@ -1,5 +1,9 @@
 ﻿namespace BastionCraft.scripts;
 
+public delegate void ConstructionProgressedEventHandler(int work, int requiredWork);
+
+public delegate void ConstructedEventHandler(Building building);
+
 public delegate void ToolChangedEventHandler(Tool tool);
 
 public delegate void ItemsChangedEventHandler();

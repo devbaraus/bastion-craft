@@ -20,7 +20,9 @@
     <Folder Include="data\" />
     <Folder Include="entities\" />
     <Folder Include="resources\" />
-    <Folder Include="scenes\" />
+    <Folder Include="scripts\" />
+    <Folder Include="systems\" />
+    <Folder Include="world\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include=".mcp.json" />

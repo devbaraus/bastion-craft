@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://convvvx1ank4u" path="res://scripts/Player.cs" id="1_b0kkn"]
 [ext_resource type="Texture2D" uid="uid://e807soprok4y" path="res://assets/sprites/pixel-plains-base/Characters 24x24/Character 15 v1.png" id="2_e4p34"]
 [ext_resource type="Texture2D" uid="uid://bttgjrmn8begl" path="res://assets/sprites/pixel-plains-anims/Wood set/All tools No hands 64x32.png" id="3_e4p34"]
+[ext_resource type="Texture2D" uid="uid://dvo7vgi6liowt" path="res://assets/sprites/tools/hammer_64x32.png" id="4_rfe5m"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_i1mej"]
 atlas = ExtResource("2_e4p34")
@@ -151,6 +152,38 @@ region = Rect2(384, 32, 64, 32)
 [sub_resource type="AtlasTexture" id="AtlasTexture_dp3pk"]
 atlas = ExtResource("3_e4p34")
 region = Rect2(448, 32, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rwjqm"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e56c"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmefs"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yij14"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_voruf"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtkf1"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(320, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmnes"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(384, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ilajk"]
+atlas = ExtResource("4_rfe5m")
+region = Rect2(448, 0, 64, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cgp7q"]
 atlas = ExtResource("3_e4p34")
@@ -313,6 +346,35 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_rwjqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7e56c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kmefs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yij14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_voruf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtkf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmnes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ilajk")
+}],
+"loop": 0,
+"name": &"hammer",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_cgp7q")
 }, {
 "duration": 1.0,
@@ -446,7 +508,7 @@ animation = &"walk"
 [node name="ToolSprite2D" type="AnimatedSprite2D" parent="." unique_id=1869747682]
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_dchgp")
-animation = &"water"
+animation = &"hammer"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1017413386]
 position = Vector2(0, -3)
@@ -458,4 +520,4 @@ zoom = Vector2(0.53, 0.53)
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1003146100]
 position = Vector2(0, -3)
 target_position = Vector2(20, 0)
-collision_mask = 2
+collision_mask = 3

@@ -6,15 +6,22 @@ public partial class BuildManager : Node
 {
 	private BuildingData _selected;
 
+	[Export]
+	private GridManager _gridManager;
 
-	[Export] private GridManager _gridManager;
-	[Export] private Node2D _entities;
-	[Export] private CellHighlight _cellHighlight;
-	[Export] private BuildPreview _preview;
-	[Export] private BuildingData[] _buildings = [];
+	[Export]
+	private Node2D _entities;
+
+	[Export]
+	private CellHighlight _cellHighlight;
+
+	[Export]
+	private BuildPreview _preview;
+
+	[Export]
+	private BuildingData[] _buildings = [];
 
 	public IReadOnlyList<BuildingData> Buildings => _buildings;
-
 
 	private bool _isBuilding;
 
@@ -40,20 +47,24 @@ public partial class BuildManager : Node
 
 	public void CancelPlacing() => IsBuilding = false;
 
-
 	public bool CanAfford(StorageComponent storage) => storage.HasItems(_selected.Cost);
-
 
 	public void UpdatePreview(Vector2I anchor, Vector2I blockedCell, StorageComponent storage)
 	{
 		var area = GetFootprint(_selected.Size, anchor);
 		var canPlace = CanPlace(area, blockedCell);
 		var canAfford = CanAfford(storage);
-		var color = !canPlace ? Colors.Red : !canAfford ? Colors.Orange : Colors.LimeGreen;
+		var color =
+			!canPlace ? Colors.Red
+			: !canAfford ? Colors.Orange
+			: Colors.LimeGreen;
 
 		_cellHighlight.ShowArea(_gridManager.CellToWorld(area.Position), area.Size, color);
-		_preview.ShowBuilding(_selected, _gridManager.GetAreaBottomCenter(area),
-			canPlace && canAfford);
+		_preview.ShowBuilding(
+			_selected,
+			_gridManager.GetAreaBottomCenter(area),
+			canPlace && canAfford
+		);
 	}
 
 	// A célula mirada é o meio da base; o prédio cresce para cima e para os lados.
@@ -76,7 +87,7 @@ public partial class BuildManager : Node
 		}
 
 		var building = Place(_selected, area);
-		building?.OnBuilt();
+		building?.StartConstruction();
 		IsBuilding = false;
 		return true;
 	}

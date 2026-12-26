@@ -3,14 +3,17 @@ using Godot;
 
 namespace BastionCraft.scripts;
 
-public partial class VillagerHouse: Building
+public partial class VillagerHouse : Building
 {
-	[Export] private PackedScene _villagerScene;
-	[Export] private int _capacity = 1;
+	[Export]
+	private PackedScene _villagerScene;
+
+	[Export]
+	private int _capacity = 1;
 	private readonly List<Villager> _residents = new();
 	public IReadOnlyList<Villager> Residents => _residents;
 
-	public override void OnBuilt()
+	protected override void OnBuilt()
 	{
 		for (var i = 0; i < _capacity; i++)
 		{

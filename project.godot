@@ -432,6 +432,8 @@ toggle_build={
 2d_physics/layer_4="villager"
 2d_physics/layer_5="enemy"
 2d_physics/layer_6="hurtbox"
+2d_physics/layer_7="building"
+2d_physics/layer_8="animal"
 
 [physics]
 

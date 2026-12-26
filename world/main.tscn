@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://bayhiu03tqgg5" path="res://entities/chicken.tscn" id="23_sgblq"]
 [ext_resource type="Script" uid="uid://djpqhiwpj6max" path="res://ui/DayClock.cs" id="25_8l5dh"]
 [ext_resource type="Script" uid="uid://cnchhn2umc5p4" path="res://ui/GameOverScreen.cs" id="28_7udvg"]
+[ext_resource type="Texture2D" uid="uid://dvo7vgi6liowt" path="res://assets/sprites/tools/hammer_64x32.png" id="28_xqpbi"]
 
 [sub_resource type="Gradient" id="Gradient_n7uhj"]
 offsets = PackedFloat32Array(0, 0.1, 0.65, 0.75, 0.82, 0.95, 1)
@@ -666,6 +667,10 @@ region = Rect2(160, 0, 32, 32)
 atlas = ExtResource("14_60vd7")
 region = Rect2(144, 16, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqtul"]
+atlas = ExtResource("28_xqpbi")
+region = Rect2(15, 11, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_e63cu"]
 atlas = ExtResource("17_s8tpt")
 region = Rect2(288, 496, 55, 10)
@@ -790,6 +795,7 @@ _hoeIcon = SubResource("AtlasTexture_gx2ut")
 _scytheIcon = SubResource("AtlasTexture_rr0hf")
 _waterIcon = SubResource("AtlasTexture_oyf17")
 _seedsIcon = SubResource("AtlasTexture_v034a")
+_hammerIcon = SubResource("AtlasTexture_dqtul")
 
 [node name="ItemSlot" parent="HUD/Hud" unique_id=2033562039 instance=ExtResource("13_tp5tb")]
 layout_mode = 0

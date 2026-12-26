@@ -6,23 +6,51 @@ namespace BastionCraft.ui;
 
 public partial class Hud : Control
 {
-	[Export] private Player _player;
-	[Export] private PackedScene _slotScene;
-	[Export] private ItemSlot _toolSlot;
-	[Export] private HBoxContainer _backpackBar;
-	[Export] private Label _capacityLabel;
+	[Export]
+	private Player _player;
 
-	[Export] private ProgressManager _progressManager;
-	[Export] private TextureProgressBar _experienceBar;
-	[Export] private Label _levelLabel;
+	[Export]
+	private PackedScene _slotScene;
+
+	[Export]
+	private ItemSlot _toolSlot;
+
+	[Export]
+	private HBoxContainer _backpackBar;
+
+	[Export]
+	private Label _capacityLabel;
+
+	[Export]
+	private ProgressManager _progressManager;
+
+	[Export]
+	private TextureProgressBar _experienceBar;
+
+	[Export]
+	private Label _levelLabel;
 
 	[ExportGroup("Tool Icons")]
-	[Export] private Texture2D _axeIcon;
-	[Export] private Texture2D _pickaxeIcon;
-	[Export] private Texture2D _hoeIcon;
-	[Export] private Texture2D _scytheIcon;
-	[Export] private Texture2D _waterIcon;
-	[Export] private Texture2D _seedsIcon;
+	[Export]
+	private Texture2D _axeIcon;
+
+	[Export]
+	private Texture2D _pickaxeIcon;
+
+	[Export]
+	private Texture2D _hoeIcon;
+
+	[Export]
+	private Texture2D _scytheIcon;
+
+	[Export]
+	private Texture2D _waterIcon;
+
+	[Export]
+	private Texture2D _seedsIcon;
+
+	[Export]
+	private Texture2D _hammerIcon;
 
 	public override void _Ready()
 	{
@@ -41,7 +69,6 @@ public partial class Hud : Control
 		_player.ToolChanged -= OnToolChanged;
 		_player.Backpack.Changed -= RefreshBackpack;
 		_progressManager.ExperienceChanged -= RefreshExperience;
-
 	}
 
 	private void OnToolChanged(Tool tool)
@@ -82,7 +109,7 @@ public partial class Hud : Control
 		_levelLabel.Text = $"LVL {_progressManager.Level:00}";
 	}
 
-	private Texture2D GetToolIcon(Tool tool) =>
+	private Texture2D? GetToolIcon(Tool tool) =>
 		tool switch
 		{
 			Tool.Axe => _axeIcon,
@@ -91,6 +118,7 @@ public partial class Hud : Control
 			Tool.Scythe => _scytheIcon,
 			Tool.Water => _waterIcon,
 			Tool.Seeds => _seedsIcon,
+			Tool.Hammer => _hammerIcon,
 			_ => null,
 		};
 }
