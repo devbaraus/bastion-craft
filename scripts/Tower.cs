@@ -40,6 +40,7 @@ public partial class Tower : Building
 		projectile.Launch(target, _damage);
 		GetParent().AddChild(projectile);
 		projectile.GlobalPosition = _muzzle.GlobalPosition;
+		projectile.ResetPhysicsInterpolation();
 	}
 
 	private Enemy? FindClosestEnemy()

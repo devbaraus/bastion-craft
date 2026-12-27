@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b3u2len020fp7"]
+
+[ext_resource type="Script" uid="uid://elpw3gdspcy7" path="res://scripts/OutfitLayer.cs" id="1_koktv"]
+
+[node name="OutfitLayer" type="Sprite2D" unique_id=690952642]
+script = ExtResource("1_koktv")

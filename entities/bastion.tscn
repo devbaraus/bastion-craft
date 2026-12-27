@@ -81,7 +81,7 @@ bg_color = Color(1, 0, 0, 1)
 [node name="Bastion" type="StaticBody2D" unique_id=1090597832 node_paths=PackedStringArray("Health", "Sprite")]
 script = ExtResource("1_chdcp")
 Health = NodePath("Health")
-Sprite = NodePath("")
+Sprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=42498136]
 position = Vector2(0, -8)

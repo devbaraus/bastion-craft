@@ -1,5 +1,4 @@
 using BastionCraft.systems;
-using Godot;
 
 namespace BastionCraft.scripts;
 
@@ -67,8 +66,10 @@ public partial class Player : CharacterBody2D
 	public Tool CurrentTool { get; private set; }
 
 	private bool _isUsingTool;
+	private bool _actionHeld;
+	private Tool _heldTool;
 	private Vector2I _targetCell;
-	private Harvestable _targetHarvestable;
+	private Harvestable? _targetHarvestable;
 
 	public StorageComponent Backpack { get; private set; }
 
@@ -93,7 +94,6 @@ public partial class Player : CharacterBody2D
 
 		CurrentTool = tool;
 		ToolChanged?.Invoke(tool);
-		GD.Print($"Ferramenta: {CurrentTool}"); // Temporário, até existir o HUD.
 	}
 
 	private void ApplyTool()
@@ -138,9 +138,14 @@ public partial class Player : CharacterBody2D
 		_isUsingTool = true;
 		_toolSprite2D.FlipH = _characterSprite2D.FlipH;
 		_toolSprite2D.Visible = true;
+
 		_toolSprite2D.SpeedScale = _toolAnimationSpeed;
 		_toolSprite2D.Play(animation);
 		_toolSprite2D.Frame = 0;
+
+		_characterSprite2D.SpeedScale = _toolAnimationSpeed;
+		_characterSprite2D.Play(animation);
+		_characterSprite2D.Frame = 0;
 	}
 
 	private static string? GetToolAnimation(Tool tool) =>
@@ -152,6 +157,7 @@ public partial class Player : CharacterBody2D
 			Tool.Scythe => "scythe",
 			Tool.Water => "water",
 			Tool.Hammer => "hammer",
+			Tool.Seeds => "seed",
 			_ => null,
 		};
 
@@ -167,6 +173,22 @@ public partial class Player : CharacterBody2D
 	{
 		_isUsingTool = false;
 		_toolSprite2D.Visible = false;
+
+		if (!_actionHeld || !Input.IsActionPressed(PrimaryAction))
+		{
+			_actionHeld = false;
+			return;
+		}
+
+		UpdateTarget();
+		if (CurrentTool == _heldTool)
+		{
+			UseTool();
+		}
+		else
+		{
+			_actionHeld = false;
+		}
 	}
 
 	private void UpdateTarget()
@@ -239,24 +261,38 @@ public partial class Player : CharacterBody2D
 			return;
 		}
 
+		_actionHeld = true;
+		_heldTool = CurrentTool;
 		UseTool();
 	}
 
 	public override void _Process(double delta)
 	{
+		if (_isUsingTool)
+		{
+			return;
+		}
+
+		var flip = _characterSprite2D.FlipH;
+		var animation = _characterSprite2D.Animation;
+
 		if (Velocity.X != 0)
 		{
-			_characterSprite2D.FlipH = Velocity.X < 0;
+			flip = Velocity.X < 0;
 		}
 
 		if (Velocity != Vector2.Zero)
 		{
-			_characterSprite2D.Play("walk");
+			animation = "walk";
 		}
 		else
 		{
-			_characterSprite2D.Play("idle");
+			animation = "idle";
 		}
+
+		_characterSprite2D.FlipH = flip;
+		_characterSprite2D.SpeedScale = 1f;
+		_characterSprite2D.Play(animation);
 	}
 
 	public bool TryCollect(ItemResource item)

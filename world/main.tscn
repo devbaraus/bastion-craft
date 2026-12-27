@@ -28,8 +28,6 @@
 [ext_resource type="PackedScene" uid="uid://cwe0dbtpdvyh" path="res://entities/enemy.tscn" id="19_dxnsj"]
 [ext_resource type="Script" uid="uid://0gipa7um8quf" path="res://ui/BuildMenu.cs" id="20_nikgi"]
 [ext_resource type="PackedScene" uid="uid://byeh3bqkpcok2" path="res://ui/building_button.tscn" id="21_d6btn"]
-[ext_resource type="PackedScene" uid="uid://curnj53x3efe5" path="res://entities/cow.tscn" id="23_gk3u8"]
-[ext_resource type="PackedScene" uid="uid://bayhiu03tqgg5" path="res://entities/chicken.tscn" id="23_sgblq"]
 [ext_resource type="Script" uid="uid://djpqhiwpj6max" path="res://ui/DayClock.cs" id="25_8l5dh"]
 [ext_resource type="Script" uid="uid://cnchhn2umc5p4" path="res://ui/GameOverScreen.cs" id="28_7udvg"]
 [ext_resource type="Texture2D" uid="uid://dvo7vgi6liowt" path="res://assets/sprites/tools/hammer_64x32.png" id="28_xqpbi"]
@@ -696,7 +694,7 @@ script = ExtResource("1_e63cu")
 script = ExtResource("1_n7uhj")
 _canvasModulate = NodePath("CanvasModulate")
 _skyColors = SubResource("Gradient_n7uhj")
-_cycleLength = 120.0
+_cycleLength = 30.0
 
 [node name="CanvasModulate" type="CanvasModulate" parent="DayNightCycle" unique_id=436382366]
 
@@ -736,12 +734,6 @@ _gridManager = NodePath("../../GridManager")
 _cellHighlight = NodePath("../../CellHighlight")
 _farmManager = NodePath("../../FarmManager")
 _selectedCrop = ExtResource("7_qnd6n")
-
-[node name="Chicken" parent="Entities" unique_id=1091105422 instance=ExtResource("23_sgblq")]
-position = Vector2(49, 10)
-
-[node name="Cow" parent="Entities" unique_id=738580116 instance=ExtResource("23_gk3u8")]
-position = Vector2(79, 8)
 
 [node name="BuildPreview" type="Node2D" parent="." unique_id=460236435]
 script = ExtResource("12_nikgi")

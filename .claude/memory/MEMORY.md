@@ -7,3 +7,5 @@ Memória do projeto para agentes. Cada arquivo guarda um fato; este índice tem 
 - [Estado do roteiro](roadmap-status.md) — o que está feito, o que falta testar e a próxima etapa
 - [Etapa concluída sem pedido de correção](step-completion-rule.md) — seguir para a próxima etapa sem pedir confirmação de teste
 - [Limitações conhecidas](../../LIMITACOES.md) — lista priorizada do que corrigir fica em LIMITACOES.md na raiz; atualizar ao corrigir ou aceitar simplificações
+- [Assets salvos automaticamente](asset-autosave.md) — sprites gerados vão direto para assets/sprites/<categoria>/ em PNG, sem esperar aprovação
+- [Sheets de roupas](outfit-sheets.md) — layout 512x704 de base_body_with_text.png (22 linhas rotuladas); roupas sem mãos

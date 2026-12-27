@@ -11,7 +11,7 @@ atlas = ExtResource("2_ows8r")
 region = Rect2(344, 0, 31, 40)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t082h"]
-size = Vector2(16, 16)
+size = Vector2(14, 14)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mn0cq"]
 size = Vector2(27, 31)

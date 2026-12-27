@@ -1,55 +1,55 @@
 [gd_scene format=3 uid="uid://ct0emqhel48wq"]
 
-[ext_resource type="Texture2D" uid="uid://bouex628tfngm" path="res://assets/sprites/free-archer-towers-pixel-art-for-tower-defense/2 Idle/4.png" id="1_k1sas"]
 [ext_resource type="Script" uid="uid://vv3n8m5c2kjw" path="res://scripts/Tower.cs" id="1_vedim"]
 [ext_resource type="PackedScene" uid="uid://befhw23swnntc" path="res://entities/projectile.tscn" id="2_vedim"]
+[ext_resource type="Texture2D" uid="uid://c5q4dlk56ttf3" path="res://assets/sprites/buildings/tower1.png" id="4_iop3b"]
 [ext_resource type="Script" uid="uid://dr4qkbc2pqa26" path="res://scripts/FadeWhenBehind.cs" id="4_tl73c"]
 [ext_resource type="Script" uid="uid://bnpblal2iiiru" path="res://ui/ConstructionBar.cs" id="5_8heer"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tl73c"]
-atlas = ExtResource("1_k1sas")
+[sub_resource type="AtlasTexture" id="AtlasTexture_g303c"]
+atlas = ExtResource("4_iop3b")
 region = Rect2(0, 0, 70, 130)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_8heer"]
-atlas = ExtResource("1_k1sas")
+[sub_resource type="AtlasTexture" id="AtlasTexture_1s3se"]
+atlas = ExtResource("4_iop3b")
 region = Rect2(70, 0, 70, 130)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_iop3b"]
-atlas = ExtResource("1_k1sas")
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hh3e"]
+atlas = ExtResource("4_iop3b")
 region = Rect2(140, 0, 70, 130)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_mcnqs"]
-atlas = ExtResource("1_k1sas")
+[sub_resource type="AtlasTexture" id="AtlasTexture_idgp8"]
+atlas = ExtResource("4_iop3b")
 region = Rect2(210, 0, 70, 130)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_orw6s"]
-atlas = ExtResource("1_k1sas")
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrw7t"]
+atlas = ExtResource("4_iop3b")
 region = Rect2(280, 0, 70, 130)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_hpr7d"]
-atlas = ExtResource("1_k1sas")
+[sub_resource type="AtlasTexture" id="AtlasTexture_kalsh"]
+atlas = ExtResource("4_iop3b")
 region = Rect2(350, 0, 70, 130)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g303c"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tl73c")
+"texture": SubResource("AtlasTexture_g303c")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8heer")
+"texture": SubResource("AtlasTexture_1s3se")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_iop3b")
+"texture": SubResource("AtlasTexture_4hh3e")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_mcnqs")
+"texture": SubResource("AtlasTexture_idgp8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_orw6s")
+"texture": SubResource("AtlasTexture_nrw7t")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_hpr7d")
+"texture": SubResource("AtlasTexture_kalsh")
 }],
 "loop": 1,
 "name": &"default",

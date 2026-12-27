@@ -69,14 +69,13 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0yhi"]
-size = Vector2(13, 10)
+[sub_resource type="CircleShape2D" id="CircleShape2D_ixlw8"]
+radius = 5.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_a23sr"]
-size = Vector2(16, 13)
+[sub_resource type="CircleShape2D" id="CircleShape2D_uvc0s"]
+radius = 8.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1168026335 node_paths=PackedStringArray("_attackTimer", "_sprite", "Health")]
-position = Vector2(0, -4)
 collision_layer = 16
 motion_mode = 1
 script = ExtResource("1_ixjfo")
@@ -85,13 +84,13 @@ _sprite = NodePath("AnimatedSprite2D")
 Health = NodePath("Health")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=340874633]
+position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_ixjfo")
 animation = &"walk"
 autoplay = "walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=736674763]
-position = Vector2(-0.5, 0)
-shape = SubResource("RectangleShape2D_d0yhi")
+shape = SubResource("CircleShape2D_ixlw8")
 
 [node name="Timer" type="Timer" parent="." unique_id=1485211305]
 autostart = true
@@ -107,4 +106,4 @@ script = ExtResource("4_pedfs")
 Health = NodePath("../Health")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2070871763]
-shape = SubResource("RectangleShape2D_a23sr")
+shape = SubResource("CircleShape2D_uvc0s")

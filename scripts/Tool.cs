@@ -4,10 +4,10 @@ public enum Tool
 {
 	Hand,
 	Hoe,
-	Hammer,
 	Scythe,
 	Pickaxe,
 	Water,
 	Axe,
 	Seeds,
+	Hammer,
 }

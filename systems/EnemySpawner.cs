@@ -80,7 +80,7 @@ public partial class EnemySpawner : Node
 		GD.Print($"Enemy spawned at {cell}");
 
 		var enemy = _enemyScene.Instantiate<Enemy>();
-		enemy.Initialize(bastion);
+		enemy.Initialize(bastion, _gridManager);
 		enemy.Position = _entities.ToLocal(_gridManager.CellToWorld(cell));
 		_entities.AddChild(enemy);
 	}
