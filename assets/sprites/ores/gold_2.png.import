@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bmtm50227ablm"
-path="res://.godot/imported/miner.png-629b2943ef125bade2aac77f6bbaaebd.ctex"
+uid="uid://cd4hjappdojhx"
+path="res://.godot/imported/gold_2.png-702c253dd5d4b4a0a8d43d2fd52ed84f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/miner.png"
-dest_files=["res://.godot/imported/miner.png-629b2943ef125bade2aac77f6bbaaebd.ctex"]
+source_file="res://assets/sprites/ores/gold_2.png"
+dest_files=["res://.godot/imported/gold_2.png-702c253dd5d4b4a0a8d43d2fd52ed84f.ctex"]
 
 [params]
 

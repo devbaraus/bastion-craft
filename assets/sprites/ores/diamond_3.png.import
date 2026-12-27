@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b4ogcnkfo3wvn"
-path="res://.godot/imported/farmer.png-60ca71770fb317f7a75ec25ef948fef9.ctex"
+uid="uid://f56l3bmfhfci"
+path="res://.godot/imported/diamond_3.png-a5c752a805e1db32619a45a6f56453c6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/farmer.png"
-dest_files=["res://.godot/imported/farmer.png-60ca71770fb317f7a75ec25ef948fef9.ctex"]
+source_file="res://assets/sprites/ores/diamond_3.png"
+dest_files=["res://.godot/imported/diamond_3.png-a5c752a805e1db32619a45a6f56453c6.ctex"]
 
 [params]
 

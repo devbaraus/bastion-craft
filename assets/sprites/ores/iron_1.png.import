@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://m7wwci2kijor"
-path="res://.godot/imported/lumberjack.png-1984099ebd6c01b59d7f995f417eb5f0.ctex"
+uid="uid://ds87acfa4t1qw"
+path="res://.godot/imported/iron_1.png-d76e1a03f383b6ba96de1f32d3410d16.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/characters/lumberjack.png"
-dest_files=["res://.godot/imported/lumberjack.png-1984099ebd6c01b59d7f995f417eb5f0.ctex"]
+source_file="res://assets/sprites/ores/iron_1.png"
+dest_files=["res://.godot/imported/iron_1.png-d76e1a03f383b6ba96de1f32d3410d16.ctex"]
 
 [params]
 
